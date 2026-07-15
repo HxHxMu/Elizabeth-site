@@ -1,0 +1,35 @@
+.fitGrid {
+  display: grid;
+  gap: 18px;
+}
+
+.fitCard {
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-md);
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.fitCardNo {
+  background: color-mix(in srgb, var(--ea-surface), var(--ea-clay) 8%);
+}
+
+.cleanList {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.cleanList li {
+  border-top: 1px solid var(--ea-border);
+  padding-top: 12px;
+  color: var(--ea-muted);
+}
+
+@media (min-width: 760px) {
+  .fitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

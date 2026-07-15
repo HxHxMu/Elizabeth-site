@@ -1,0 +1,32 @@
+.about {
+  background: var(--ea-surface);
+}
+
+.splitGrid {
+  display: grid;
+  gap: var(--ea-grid-gap);
+}
+
+.editorialPhoto {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ea-radius-lg);
+  object-fit: cover;
+  object-position: center 22%;
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .splitGrid {
+    align-items: center;
+    grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 760px) and (max-width: 899px) {
+  .splitGrid {
+    grid-template-columns: 1fr;
+  }
+  .editorialPhoto {
+    max-height: 620px;
+  }
+}

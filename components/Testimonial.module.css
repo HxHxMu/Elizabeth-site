@@ -1,0 +1,32 @@
+.testimonial {
+  background: var(--ea-surface);
+}
+
+.testimonialCard {
+  border-left: 0;
+  margin: 0;
+  max-width: 860px;
+}
+
+.testimonialCard p {
+  color: var(--ea-ink);
+  font-family: var(--ea-font-serif);
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  max-width: 22ch;
+}
+
+.testimonialCard cite {
+  color: var(--ea-muted);
+  display: block;
+  font-family: var(--ea-font);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-top: 20px;
+  text-transform: uppercase;
+}

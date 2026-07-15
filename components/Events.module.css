@@ -1,0 +1,48 @@
+.events {
+  background: var(--ea-surface);
+}
+
+.eventsGrid {
+  display: grid;
+  gap: var(--ea-grid-gap);
+}
+
+.copyStack {
+  display: grid;
+  gap: var(--ea-space-md);
+}
+
+.eventMini {
+  display: grid;
+  gap: var(--ea-space-md);
+}
+
+.eventRow {
+  border-top: 1px solid var(--ea-border);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding-top: 14px;
+}
+
+.eventRow span {
+  color: var(--ea-muted);
+}
+
+.eventRow strong {
+  color: var(--ea-ink);
+  font-weight: 500;
+}
+
+@media (min-width: 760px) {
+  .eventsGrid {
+    align-items: center;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.82fr);
+  }
+}
+
+@media (min-width: 760px) and (max-width: 899px) {
+  .eventsGrid {
+    grid-template-columns: 1fr;
+  }
+}

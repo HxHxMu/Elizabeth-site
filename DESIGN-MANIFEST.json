@@ -1,0 +1,299 @@
+{
+  "schema": "open-design.design-manifest.v1",
+  "title": "elizabeth-wix-template",
+  "entryFile": "preview/index.html",
+  "sourceFiles": {
+    "all": [
+      "brand-tokens.md",
+      "css/global.css",
+      "css/mobile-sticky-cta.css",
+      "css/section-classes.css",
+      "emails/00-confirmation.md",
+      "emails/day-01.md",
+      "emails/day-02.md",
+      "emails/day-03.md",
+      "emails/day-04.md",
+      "emails/day-05.md",
+      "emails/day-06.md",
+      "emails/day-07.md",
+      "emails/day-08.md",
+      "emails/day-09.md",
+      "emails/day-10.md",
+      "emails/day-11.md",
+      "emails/day-12-aura-reset-invite.md",
+      "forms/aura-reset-application.md",
+      "forms/event-request-form.md",
+      "forms/form-consent-copy.md",
+      "forms/free-meditation-form.md",
+      "forms/intake-form.md",
+      "homepage-copy.md",
+      "homepage-wireframe.md",
+      "legal/accessibility.md",
+      "legal/cookie-notice.md",
+      "legal/disclaimer.md",
+      "legal/footer-copy.md",
+      "legal/privacy-policy-draft.md",
+      "legal/privacy-policy.md",
+      "legal/refund-cancellation.md",
+      "legal/terms-draft.md",
+      "legal/terms.md",
+      "legal/wix-legal-implementation-guide.md",
+      "preview/assets/elizabeth-garden.jpeg",
+      "preview/assets/elizabeth-portrait.jpeg",
+      "preview/assets/elizabeth-teaching.jpeg",
+      "preview/assets/elizabeth-wave-poster.jpg",
+      "preview/assets/elizabeth-wave.mp4",
+      "preview/assets/elizabeth-white.jpeg",
+      "preview/index.html",
+      "preview/styles.css",
+      "qa/funnel-checklist.md",
+      "qa/launch-checklist.md",
+      "qa/mobile-checklist.md",
+      "README.md",
+      "section-specs/01-header.md",
+      "section-specs/02-hero.md",
+      "section-specs/03-about.md",
+      "section-specs/04-free-meditation.md",
+      "section-specs/05-aura-reset.md",
+      "section-specs/06-fit-not-fit.md",
+      "section-specs/07-groups-events.md",
+      "section-specs/08-faq.md",
+      "section-specs/09-final-cta.md",
+      "section-specs/10-footer.md",
+      "site-map.md",
+      "velo/analytics-events.js",
+      "velo/application-form-handler.js",
+      "velo/event-request-handler.js",
+      "velo/lead-form-handler.js",
+      "wix-studio-build-guide.md"
+    ],
+    "html": [
+      "preview/index.html"
+    ],
+    "css": [
+      "css/global.css",
+      "css/mobile-sticky-cta.css",
+      "css/section-classes.css",
+      "preview/styles.css"
+    ],
+    "scriptsAndComponents": [
+      "velo/analytics-events.js",
+      "velo/application-form-handler.js",
+      "velo/event-request-handler.js",
+      "velo/lead-form-handler.js"
+    ],
+    "assets": [
+      "brand-tokens.md",
+      "emails/00-confirmation.md",
+      "emails/day-01.md",
+      "emails/day-02.md",
+      "emails/day-03.md",
+      "emails/day-04.md",
+      "emails/day-05.md",
+      "emails/day-06.md",
+      "emails/day-07.md",
+      "emails/day-08.md",
+      "emails/day-09.md",
+      "emails/day-10.md",
+      "emails/day-11.md",
+      "emails/day-12-aura-reset-invite.md",
+      "forms/aura-reset-application.md",
+      "forms/event-request-form.md",
+      "forms/form-consent-copy.md",
+      "forms/free-meditation-form.md",
+      "forms/intake-form.md",
+      "homepage-copy.md",
+      "homepage-wireframe.md",
+      "legal/accessibility.md",
+      "legal/cookie-notice.md",
+      "legal/disclaimer.md",
+      "legal/footer-copy.md",
+      "legal/privacy-policy-draft.md",
+      "legal/privacy-policy.md",
+      "legal/refund-cancellation.md",
+      "legal/terms-draft.md",
+      "legal/terms.md",
+      "legal/wix-legal-implementation-guide.md",
+      "preview/assets/elizabeth-garden.jpeg",
+      "preview/assets/elizabeth-portrait.jpeg",
+      "preview/assets/elizabeth-teaching.jpeg",
+      "preview/assets/elizabeth-wave-poster.jpg",
+      "preview/assets/elizabeth-wave.mp4",
+      "preview/assets/elizabeth-white.jpeg",
+      "qa/funnel-checklist.md",
+      "qa/launch-checklist.md",
+      "qa/mobile-checklist.md",
+      "README.md",
+      "section-specs/01-header.md",
+      "section-specs/02-hero.md",
+      "section-specs/03-about.md",
+      "section-specs/04-free-meditation.md",
+      "section-specs/05-aura-reset.md",
+      "section-specs/06-fit-not-fit.md",
+      "section-specs/07-groups-events.md",
+      "section-specs/08-faq.md",
+      "section-specs/09-final-cta.md",
+      "section-specs/10-footer.md",
+      "site-map.md",
+      "wix-studio-build-guide.md"
+    ]
+  },
+  "screens": [
+    {
+      "file": "preview/index.html",
+      "role": "screen",
+      "implementationNote": "Preserve visual hierarchy, responsive behavior, and interactive states from this screen."
+    }
+  ],
+  "screenFilePolicy": {
+    "mode": "screen-file-first",
+    "entryFileRole": "primary-screen",
+    "rules": [
+      "Each distinct user-facing screen or surface must be delivered and implemented as its own file/route.",
+      "If a landing page is present or requested, keep it in landing.html and do not merge it into the product app screen.",
+      "When multiple HTML screens exist, index.html is a launcher/overview only; it must not be treated as the combined final UI.",
+      "Keep product app screens, landing pages, platform screens, and OS widget surfaces separate in production code."
+    ]
+  },
+  "appModules": [
+    "Identify domain-specific in-app modules from the exported UI; do not reduce them to generic cards.",
+    "For each major module, implement purpose, default/loading/empty/error/success states, and responsive behavior.",
+    "Keep app modules separate from OS home-screen widgets in the production component model."
+  ],
+  "osWidgets": [
+    "If the export includes home-screen, lock-screen, Live Activity, tablet glance, or Android widget surfaces, implement them as platform quick-access surfaces outside the app UI.",
+    "If none are present, do not invent OS widgets unless the product requirements request them."
+  ],
+  "landingPage": {
+    "detection": "Inspect files and screen names for a marketing/landing page surface. If present, keep it separate from product app screens.",
+    "requiredSections": [
+      "hero",
+      "value props",
+      "product proof/screenshots",
+      "feature proof",
+      "CTA"
+    ]
+  },
+  "tokens": {
+    "source": [
+      "css/global.css",
+      "css/mobile-sticky-cta.css",
+      "css/section-classes.css",
+      "preview/styles.css"
+    ],
+    "required": [
+      "background",
+      "surface",
+      "foreground",
+      "muted text",
+      "border",
+      "accent",
+      "radius",
+      "shadow",
+      "spacing",
+      "type scale",
+      "motion"
+    ],
+    "note": "Extract/freeze tokens before framework implementation so coding tools do not substitute default theme colors or typography."
+  },
+  "interactions": {
+    "source": [
+      "velo/analytics-events.js",
+      "velo/application-form-handler.js",
+      "velo/event-request-handler.js",
+      "velo/lead-form-handler.js"
+    ],
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled",
+      "loading",
+      "empty",
+      "error",
+      "success"
+    ],
+    "requiredBehaviors": [
+      "forms/validation where present",
+      "tabs/filters where present",
+      "dialogs/sheets/drawers where present",
+      "copy/generate/share actions where present",
+      "player or quick controls where present"
+    ],
+    "note": "If the prototype is static, derive missing behavior from visible controls and document it before coding."
+  },
+  "responsiveViewports": [
+    {
+      "name": "mobile-compact",
+      "width": 360,
+      "height": 800,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "mobile-standard",
+      "width": 390,
+      "height": 844,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "mobile-large",
+      "width": 430,
+      "height": 932,
+      "category": "mobile",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "foldable-small-tablet",
+      "width": 600,
+      "height": 960,
+      "category": "foldable-tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "tablet-portrait",
+      "width": 820,
+      "height": 1180,
+      "category": "tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "tablet-landscape",
+      "width": 1024,
+      "height": 768,
+      "category": "tablet",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "laptop",
+      "width": 1366,
+      "height": 768,
+      "category": "desktop",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "category": "desktop",
+      "mustAvoidHorizontalScroll": true
+    },
+    {
+      "name": "wide",
+      "width": 1920,
+      "height": 1080,
+      "category": "wide",
+      "mustAvoidHorizontalScroll": true
+    }
+  ],
+  "implementationChecklist": [
+    "Open entryFile first and map screens, modules, tokens, and interactions.",
+    "Extract tokens before writing framework components.",
+    "Implement app-specific modules with real states instead of generic card grids.",
+    "Preserve or rebuild JS interactions for meaningful UX actions.",
+    "Validate screenshots at desktop/tablet/mobile viewports with no horizontal overflow.",
+    "Keep landing pages, in-app modules, and OS widgets as separate implementation surfaces."
+  ]
+}

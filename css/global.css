@@ -1,0 +1,386 @@
+/* Elizabeth Andrews / Gian Nihal - Wix Studio global.css */
+
+:root {
+  --ea-bg: #f7f0e7;
+  --ea-surface: #fffaf2;
+  --ea-surface-strong: #efe1cf;
+  --ea-ink: #2d241f;
+  --ea-muted: #6f6257;
+  --ea-border: rgba(45, 36, 31, 0.08);
+  --ea-primary: #a76f2f;
+  --ea-primary-hover: #8e5b24;
+  --ea-primary-soft: #e7cfaa;
+  --ea-clay: #8c4f35;
+  --ea-success: #536e4e;
+  --ea-warning: #9a6a25;
+  --ea-danger: #8a3d32;
+  --ea-focus: rgba(167, 111, 47, 0.25);
+  --ea-font: "Inter", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --ea-font-serif: "Cormorant Garamond", Georgia, serif;
+  --ea-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ea-ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ea-transition-duration: 450ms;
+  --ea-shadow-calm: 0 24px 60px -15px rgba(45, 36, 31, 0.05),
+                     0 12px 24px -10px rgba(45, 36, 31, 0.03);
+  --ea-radius-sm: 4px;
+  --ea-radius-md: 12px;
+  --ea-radius-lg: 20px;
+  --ea-section-y-mobile: 64px;
+  --ea-section-y-desktop: 128px;
+  --ea-container: 1160px;
+
+  /* Responsive Custom Typography variables for Wix Studio (vw-based fluid scaling) */
+  --ea-h1-size: clamp(56px, 5.28vw, 76px);
+  --ea-h2-size: clamp(30px, 3.19vw, 46px);
+  --ea-h3-size: clamp(20px, 1.8vw, 26px);
+  --ea-nav-size: clamp(12px, 0.97vw, 15px);
+  --ea-logo-size: clamp(18px, 1.46vw, 22px);
+  --ea-btn-size: clamp(12px, 0.9vw, 14px);
+  --ea-utility-size: clamp(12px, 0.9vw, 14px);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ea-h1-size: clamp(38px, 10vw, 56px);
+    --ea-h2-size: clamp(26px, 6.5vw, 36px);
+    --ea-h3-size: clamp(18px, 4.5vw, 22px);
+    --ea-nav-size: clamp(13px, 3.2vw, 15px);
+    --ea-logo-size: clamp(16px, 4.8vw, 20px);
+    --ea-btn-size: clamp(12px, 3vw, 14px);
+    --ea-utility-size: clamp(12px, 3vw, 14px);
+  }
+}
+
+@keyframes ea-state-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--ea-bg);
+  color: var(--ea-ink);
+  font-family: var(--ea-font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 4px var(--ea-focus);
+}
+
+.ea-container {
+  width: min(var(--ea-container), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.ea-section {
+  padding-block: var(--ea-section-y-mobile);
+  scroll-margin-top: 96px;
+}
+
+.ea-section--tight {
+  padding-block: calc(var(--ea-section-y-mobile) * 0.78);
+}
+
+.ea-eyebrow {
+  margin: 0 0 16px;
+  color: var(--ea-primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ea-h1,
+.ea-h2,
+.ea-h3 {
+  margin: 0;
+  color: var(--ea-ink);
+  font-family: var(--ea-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.ea-h1 {
+  font-size: var(--ea-h1-size);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 15ch;
+}
+
+.ea-h2 {
+  font-size: var(--ea-h2-size);
+  line-height: 1.1;
+  max-width: 16ch;
+}
+
+.ea-h3 {
+  font-size: var(--ea-h3-size);
+  line-height: 1.2;
+}
+
+.ea-lead {
+  color: var(--ea-muted);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
+  max-width: 55ch;
+}
+
+.ea-body {
+  color: var(--ea-muted);
+  max-width: 55ch;
+  line-height: 1.65;
+}
+
+.ea-small {
+  color: var(--ea-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ea-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--ea-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--ea-btn-size);
+  font-weight: 500;
+  line-height: 1;
+  font-family: var(--ea-font);
+  justify-content: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-height: 50px;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: all var(--ea-transition-duration) var(--ea-ease-luxury);
+  box-shadow: 0 4px 12px rgba(45, 36, 31, 0.02);
+}
+
+.ea-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(45, 36, 31, 0.05);
+}
+
+.ea-button:active {
+  transform: translateY(0);
+}
+
+.ea-button:disabled,
+.ea-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+  box-shadow: none;
+}
+
+.ea-button--primary {
+  background: var(--ea-primary);
+  color: var(--ea-surface);
+}
+
+.ea-button--primary:hover {
+  background: var(--ea-primary-hover);
+}
+
+.ea-button--secondary {
+  background: transparent;
+  border-color: var(--ea-border);
+  color: var(--ea-ink);
+}
+
+.ea-button--secondary:hover {
+  border-color: var(--ea-primary);
+  background: rgba(167, 111, 47, 0.02);
+}
+
+.ea-button--aura {
+  background: var(--ea-ink);
+  border-color: var(--ea-ink);
+  color: var(--ea-surface);
+}
+
+.ea-button--aura:hover {
+  background: color-mix(in srgb, var(--ea-ink), var(--ea-primary) 14%);
+  border-color: color-mix(in srgb, var(--ea-ink), var(--ea-primary) 14%);
+}
+
+.ea-card {
+  background: rgba(255, 250, 242, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-md);
+  box-shadow: var(--ea-shadow-calm);
+}
+
+.ea-panel {
+  background: rgba(255, 250, 242, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: var(--ea-shadow-calm);
+}
+
+.ea-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.ea-list li {
+  border-top: 1px solid var(--ea-border);
+  padding-top: 12px;
+}
+
+.ea-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ea-border);
+  border-radius: 0;
+  color: var(--ea-ink);
+  font: 500 16px/1.2 var(--ea-font);
+  min-height: 48px;
+  padding: 10px 0;
+  width: 100%;
+  transition: border-color var(--ea-transition-duration) var(--ea-ease-luxury);
+}
+
+.ea-input::placeholder {
+  color: var(--ea-muted);
+}
+
+.ea-input.is-invalid,
+.ea-input[aria-invalid="true"] {
+  border-color: var(--ea-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ea-danger), transparent 78%);
+}
+
+.ea-form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.ea-form-message {
+  color: var(--ea-danger);
+  font-size: 14px;
+  min-height: 22px;
+}
+
+.ea-form-message.is-loading {
+  color: var(--ea-muted);
+}
+
+.ea-form-message.is-success {
+  color: var(--ea-success);
+}
+
+.ea-form-message.is-error {
+  color: var(--ea-danger);
+}
+
+.ea-form-message:not(:empty) {
+  animation: ea-state-rise 180ms var(--ea-ease-out) both;
+}
+
+.ea-form-grid[data-state="loading"] {
+  cursor: wait;
+}
+
+.ea-photo--editorial {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ea-radius-lg);
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .ea-section {
+    padding-block: var(--ea-section-y-desktop);
+  }
+
+  .ea-section--tight {
+    padding-block: calc(var(--ea-section-y-desktop) * 0.75);
+  }
+
+  .ea-h1 {
+    font-size: var(--ea-h1-size);
+  }
+
+  .ea-container {
+    width: min(var(--ea-container), calc(100% - 72px));
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  .ea-section {
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ea-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .ea-button:hover {
+    transform: none;
+  }
+
+  .ea-form-message:not(:empty) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
