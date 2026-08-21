@@ -6,11 +6,12 @@ import { isValidEmail } from "../lib/utils";
 
 interface AuraApplicationFormProps {
   onCancel: () => void;
+  onSuccess?: () => void;
 }
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-export default function AuraApplicationForm({ onCancel }: AuraApplicationFormProps) {
+export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplicationFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -98,6 +99,10 @@ export default function AuraApplicationForm({ onCancel }: AuraApplicationFormPro
         throw new Error("Failed to submit");
       }
 
+      if (onSuccess) {
+        onSuccess();
+        return;
+      }
       setFormState("success");
     } catch (err) {
       setFormState("error");

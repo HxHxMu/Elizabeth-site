@@ -1,6 +1,6 @@
-# Elizabeth Andrews / Gian Nihal Wix Studio Package
+# Elizabeth Andrews / Gian Nihal — Next.js Site
 
-Developer-ready implementation package for a one-page conversion website built in Wix Studio with Velo enabled.
+Single-page conversion site built with Next.js (React). Former Wix Studio template assets are retained in `preview/`, `css/`, `velo/`, and `wix-studio-build-guide.md` for reference only — the Wix build path is deprecated.
 
 ## Goal
 
@@ -18,39 +18,39 @@ Visitor -> Free 11-Day Meditation signup -> Email sequence -> Aura Reset applica
 
 ## Package Contents
 
-- `wix-studio-build-guide.md` - build workflow and Wix Studio setup notes
-- `site-map.md` - main page and utility page structure
-- `brand-tokens.md` - brand token contract for Wix styles and CSS
+- `site-map.md` - main page, legal pages, and utility routes (`/apply-aura-reset`, `/event-request`, `/thank-you-*`)
+- `brand-tokens.md` - brand token contract (canonical values mirrored in `app/globals.css`)
 - `homepage-copy.md` - complete one-page copy
 - `homepage-wireframe.md` - section order and responsive structure
 - `section-specs/` - section-by-section implementation specs
-- `css/` - `global.css`, section classes, and sticky mobile CTA CSS
-- `velo/` - Velo examples for lead capture, applications, event requests, and analytics
 - `forms/` - form schemas and qualification rules
 - `emails/` - 11-day meditation sequence plus Aura Reset invitation
-- `legal/` - disclaimer, privacy, and terms draft copy
+- `legal/` - disclaimer, privacy, and terms draft copy (served via `app/[slug]/page.tsx`)
 - `qa/` - mobile, funnel, and launch checklists
-- `preview/` - static HTML review preview using local supplied Elizabeth imagery
+- `preview/` - static HTML review preview / visual reference (not a build target)
+- `css/` - legacy Wix CSS (reference only, not used by Next.js build)
+- `velo/` - legacy Velo examples (reference only, not used by Next.js build)
+- `wix-studio-build-guide.md` - legacy Wix Studio guide (deprecated, reference only)
 
 ## Implementation Notes
 
-This package is intentionally Wix-first. Do not rebuild the final site as React, Next.js, Webflow, Squarespace, or a generic static site. The static preview is only a review aid.
+Next.js is the build target. `app/page.tsx` is a single long-scroll homepage; `app/[slug]/page.tsx` serves legal pages; funnel interactions are handled both as in-page modals on `/` and as dedicated routes (`/apply-aura-reset`, `/event-request`, `/thank-you-meditation`, `/thank-you-application`) with `app/api/*` handlers. The static preview in `preview/` is a visual reference only.
 
-Use Wix Studio sections, global CSS classes, named element IDs, and Velo snippets. Keep integrations modular: form provider, payment link, scheduler, and email provider can be swapped without changing the page strategy.
+Keep integrations modular: form provider, payment link, scheduler, and email provider can be swapped without changing the page strategy.
 
-Do not hardcode secrets or API keys. Use Wix Secrets Manager, provider dashboards, or native integrations for private credentials.
+Do not hardcode secrets or API keys. Use environment variables (`.env.local`, Vercel env) and provider dashboards/native integrations for private credentials.
 
-## Required Element IDs
+## Anchor / Element IDs (Next.js)
 
-Create these IDs in Wix Studio so the CSS and Velo snippets can target them:
+These IDs are retained for anchor navigation, tests, and QA targeting (homepage + utility routes):
 
 - `#freeMeditationForm`
 - `#freeMeditationSubmit`
-- `#auraApplicationButton`
+- `#auraApplicationButton` → links to `/apply-aura-reset`
 - `#eventRequestForm`
 - `#stickyMobileCTA`
 - `#primaryCTA`
-- `#secondaryCTA`
+- `#secondaryCTA` → links to `/apply-aura-reset`
 
 ## Conversion Principle
 

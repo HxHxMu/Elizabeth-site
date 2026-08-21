@@ -13,22 +13,23 @@
 - [ ] Footer includes Privacy Policy, Terms, and Disclaimer.
 - [ ] Aura Reset CTA is visually serious without overpowering the free meditation CTA.
 
-## Wix Setup
+## Environment Setup (Next.js)
 
-- [ ] Velo enabled.
-- [ ] `global.css` loaded.
-- [ ] Required element IDs created.
-- [ ] Utility pages created.
-- [ ] Forms connected.
+- [ ] Environment variables set (email provider, etc.) — no secrets in frontend.
+- [ ] Anchor IDs present (`#freeMeditationForm`, `#primaryCTA`, `#secondaryCTA`, `#auraApplicationButton`).
+- [ ] Dedicated routes exist: `/apply-aura-reset`, `/event-request`, `/thank-you-meditation`, `/thank-you-application`.
+- [ ] Modals/forms render and submit via `app/api/*`.
 - [ ] Email automation connected.
-- [ ] Payment and scheduling links configured after approval flow.
+- [ ] Payment and scheduling links configured after approval flow (not before).
+
+> Legacy Wix setup (`Velo enabled`, `global.css` loaded in Wix) is deprecated — see `wix-studio-build-guide.md`.
 
 ## Technical
 
 - [ ] No secrets or API keys in frontend code.
 - [ ] All CTAs work.
-- [ ] Aura Reset and event CTAs route to their utility pages, not placeholder anchors.
-- [ ] All redirects work.
+- [ ] Aura Reset and event CTAs route to `/apply-aura-reset` and `/event-request` (homepage modals remain as progressive enhancement).
+- [ ] Successful submits redirect to thank-you pages; inline success also visible where modals are used.
 - [ ] Mobile sticky CTA works.
 - [ ] Form required, loading, error, and success states are visible and keyboard accessible.
 - [ ] FAQ controls expose `aria-expanded` and `aria-controls`.

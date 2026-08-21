@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import styles from "./AuraReset.module.css";
 
 interface AuraResetProps {
-  onApplyClick: () => void;
+  onApplyClick?: () => void;
 }
 
 export default function AuraReset({ onApplyClick }: AuraResetProps) {
@@ -48,13 +49,13 @@ export default function AuraReset({ onApplyClick }: AuraResetProps) {
             Applications are reviewed before payment. If aligned, you&apos;ll receive the next step to schedule and begin.
           </p>
           
-          <button 
+          <Link 
             className="button button-aura" 
-            onClick={onApplyClick}
+            href="/apply-aura-reset"
             id="auraApplicationButton"
           >
             Apply for Aura Reset
-          </button>
+          </Link>
         </div>
         
         <div className="panel">

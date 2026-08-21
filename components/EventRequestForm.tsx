@@ -6,11 +6,12 @@ import { isValidEmail } from "../lib/utils";
 
 interface EventRequestFormProps {
   onCancel: () => void;
+  onSuccess?: () => void;
 }
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-export default function EventRequestForm({ onCancel }: EventRequestFormProps) {
+export default function EventRequestForm({ onCancel, onSuccess }: EventRequestFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -104,6 +105,10 @@ export default function EventRequestForm({ onCancel }: EventRequestFormProps) {
         throw new Error("Failed to submit");
       }
 
+      if (onSuccess) {
+        onSuccess();
+        return;
+      }
       setFormState("success");
     } catch (err) {
       setFormState("error");

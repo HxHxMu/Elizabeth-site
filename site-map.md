@@ -21,35 +21,33 @@ Sections:
 11. Minimal footer
 12. Sticky mobile CTA bar
 
-## Utility Pages
+## Funnel Interactions
+
+Homepage hosts in-page modals for quick conversion, but dedicated routes are the canonical utility pages (Model B).
+
+### `/#free-meditation` — Free 11-Day Meditation (homepage)
+
+Inline form `#freeMeditationForm` on `/` at `/#free-meditation`; also reachable as a section. Successful submit on the dedicated flow redirects to `/thank-you-meditation`.
+
+### `/apply-aura-reset` — Aura Reset Application (dedicated route)
+
+Dedicated page hosting the Aura Reset application form, eligibility reminders, container rules, and disclaimer. Triggered from `#auraApplicationButton` and `#secondaryCTA` (both link to this route). On success → `/thank-you-application`.
+
+### `/event-request` — Event Request (dedicated route)
+
+Dedicated page for groups, private events, and retreats (requires budget field). Triggered from `#eventCTA`. On success → `/thank-you-application`.
 
 ### `/thank-you-meditation`
 
-Purpose: Confirm free meditation signup and set expectations for the next email.
-
-Primary message: "Your first meditation email is on its way."
-
-CTA: "Return to the homepage"
-
-### `/apply-aura-reset`
-
-Purpose: Dedicated Aura Reset application page.
-
-Content: Application form, eligibility reminders, container rules, disclaimer.
+Confirmation after free meditation signup. Primary message: "Your first meditation email is on its way." CTA: "Return to the homepage".
 
 ### `/thank-you-application`
 
-Purpose: Confirm application received.
+Confirmation after Aura Reset or event request submission. Primary message: "Your application has been received. If it looks aligned, Elizabeth will reply with next steps." CTA: "Return to the homepage".
 
-Primary message: "Your application has been received. If it looks aligned, Elizabeth will reply with next steps."
+### Modals on `/` (progressive enhancement)
 
-CTA: "Return to the homepage"
-
-### `/event-request`
-
-Purpose: Dedicated request page for groups, private events, and retreats.
-
-Content: Event request form with required budget field.
+Homepage also exposes the same forms in modals (Aura Reset / Event Request) for in-page conversion without navigation; modal success can show inline confirmation or redirect to the same thank-you routes.
 
 ### `/privacy-policy`
 

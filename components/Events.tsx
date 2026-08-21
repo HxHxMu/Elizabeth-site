@@ -1,16 +1,17 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import styles from "./Events.module.css";
 
 interface EventsProps {
-  onEventClick: () => void;
+  onEventClick?: () => void;
 }
 
 export default function Events({ onEventClick }: EventsProps) {
   const handleEventRequest = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    onEventClick();
+    onEventClick?.();
   };
 
   return (
@@ -25,13 +26,13 @@ export default function Events({ onEventClick }: EventsProps) {
           <p className="body-copy">
             Event inquiries must include date, location, group size, session length, and budget before review.
           </p>
-          <button 
+          <Link 
             className="button button-secondary" 
-            onClick={handleEventRequest}
+            href="/event-request"
             id="eventCTA"
           >
             Submit an Event Request
-          </button>
+          </Link>
         </div>
         
         <div className={`panel ${styles.eventMini}`}>

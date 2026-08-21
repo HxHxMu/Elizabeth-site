@@ -1,4 +1,8 @@
-# Wix Studio Build Guide
+# Wix Studio Build Guide — DEPRECATED
+
+> **Deprecated:** This guide described the original Wix Studio + Velo build path. The project now ships as a Next.js site with dedicated routes (`/apply-aura-reset`, `/event-request`, `/thank-you-*`) plus homepage modals. Retained for reference only — do not use for new builds. For Next.js setup, see `README.md` and `site-map.md`.
+
+# Wix Studio Build Guide (Legacy — Reference Only)
 
 ## 1. Project Setup
 

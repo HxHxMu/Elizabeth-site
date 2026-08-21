@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import styles from "./Hero.module.css";
 import { jumpToHash } from "../lib/utils";
 
 interface HeroProps {
-  onApplyClick: () => void;
+  onApplyClick?: () => void;
 }
 
 export default function Hero({ onApplyClick }: HeroProps) {
@@ -39,13 +40,13 @@ export default function Hero({ onApplyClick }: HeroProps) {
             >
               Start the Free 11-Day Meditation
             </a>
-            <button 
+            <Link 
               className="button button-secondary" 
-              onClick={onApplyClick}
+              href="/apply-aura-reset"
               id="secondaryCTA"
             >
               Apply for Aura Reset
-            </button>
+            </Link>
           </div>
           <p className={styles.capacityNote}>
             Private client capacity is intentionally limited to two women per month.

@@ -6,7 +6,11 @@ import { isValidEmail } from "../lib/utils";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
-export default function FreeMeditation() {
+interface FreeMeditationProps {
+  onSuccess?: () => void;
+}
+
+export default function FreeMeditation({ onSuccess }: FreeMeditationProps) {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -47,6 +51,11 @@ export default function FreeMeditation() {
 
       if (!response.ok) {
         throw new Error("Failed to submit");
+      }
+
+      if (onSuccess) {
+        onSuccess();
+        return;
       }
 
       setFormState("success");
