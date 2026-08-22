@@ -1,59 +1,31 @@
 .stickyMobileCta {
-  align-items: center;
-  background: var(--ea-ink);
-  border-radius: 18px 18px 0 0;
-  bottom: 0;
-  box-shadow: 0 -12px 30px rgba(45, 36, 31, 0.18);
-  color: var(--ea-surface);
-  display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  left: 0;
-  min-height: 72px;
-  opacity: 0;
-  padding: 12px 20px;
   position: fixed;
-  right: 0;
-  transform: translate3d(0, 100%, 0);
-  transition:
-    transform var(--ea-transition-duration) var(--ea-ease-out),
-    opacity var(--ea-transition-duration) var(--ea-ease-out);
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-border-strong);
+  border-radius: var(--ea-radius-md);
+  box-shadow: var(--ea-shadow-elevated);
+  transform: translateY(120%);
+  opacity: 0;
   visibility: hidden;
-  z-index: 980;
+  transition: transform 300ms var(--ea-ease-out), opacity 300ms var(--ea-ease-out), visibility 300ms;
 }
-
+@media (min-width: 760px) {
+  .stickyMobileCta { display: none; }
+}
 .isVisible {
+  transform: translateY(0);
   opacity: 1;
-  transform: translate3d(0, 0, 0);
   visibility: visible;
 }
-
-.stickyMobileCta div {
-  display: grid;
-  gap: 4px;
-}
-
-.stickyMobileCta strong {
-  font-family: var(--ea-font-serif);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.stickyMobileCta span {
-  color: color-mix(in srgb, var(--ea-surface), transparent 32%);
-  font-size: 12px;
-  line-height: 1.1;
-}
-
-.stickyButton {
-  min-height: 38px !important;
-  padding: 8px 16px !important;
-  font-size: 11px !important;
-}
-
-@media (min-width: 760px) {
-  .stickyMobileCta {
-    display: none;
-  }
-}
+.text { display: grid; gap: 2px; }
+.text strong { font-size: 13px; font-weight: 600; color: var(--ea-ink); }
+.text span { font-size: 12px; color: var(--ea-muted); }

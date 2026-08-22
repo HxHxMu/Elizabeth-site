@@ -16,8 +16,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Elizabeth Andrews / Gian Nihal — Come Home to Your Breath",
-  description: "Kundalini Yoga, meditation, breathwork and sound with Elizabeth Andrews. A gentle 11-day meditation and private practice containers — come as you are.",
+  title: "Elizabeth Andrews | Kundalini Yoga, Meditation, Breathwork & Sound",
+  description: "Begin with Elizabeth Andrews’ free 11-day meditation and explore Kundalini Yoga, breathwork, sound, private practice, and selected group experiences.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
 };
+
+
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -16,15 +16,15 @@ export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplica
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
-  const [pattern, setPattern] = useState("");
+  const [bringing, setBringing] = useState("");
+  const [seeking, setSeeking] = useState("");
   const [experience, setExperience] = useState("");
-  const [whyNow, setWhyNow] = useState("");
-  
-  // Checkboxes
   const [commitDaily, setCommitDaily] = useState(false);
+  const [commitWindow, setCommitWindow] = useState(false);
+  const [anythingElse, setAnythingElse] = useState("");
   const [notTherapy, setNotTherapy] = useState(false);
-  const [paymentUpfront, setPaymentUpfront] = useState(false);
-  const [completeWithin60Days, setCompleteWithin60Days] = useState(false);
+  const [reviewBeforePayment, setReviewBeforePayment] = useState(false);
+  const [boundaries, setBoundaries] = useState(false);
 
   const [formState, setFormState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -34,46 +34,33 @@ export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplica
     e.preventDefault();
     setAttemptedSubmit(true);
 
-    // Validation
     const isNameValid = name.trim().length > 0;
     const isEmailValid = isValidEmail(email.trim());
     const isPhoneValid = phone.trim().length > 0;
     const isLocationValid = location.trim().length > 0;
-    const isPatternValid = pattern.trim().length > 0;
+    const isBringingValid = bringing.trim().length > 0;
+    const isSeekingValid = seeking.trim().length > 0;
     const isExperienceValid = experience.trim().length > 0;
-    const isWhyNowValid = whyNow.trim().length > 0;
-    
-    const isCheckboxesValid = commitDaily && notTherapy && paymentUpfront && completeWithin60Days;
 
-    if (
-      !isNameValid || 
-      !isEmailValid || 
-      !isPhoneValid || 
-      !isLocationValid || 
-      !isPatternValid || 
-      !isExperienceValid || 
-      !isWhyNowValid || 
-      !isCheckboxesValid
-    ) {
-      if (!isNameValid) setErrorMessage("Name is required.");
+    if (!isNameValid || !isEmailValid || !isPhoneValid || !isLocationValid || !isBringingValid || !isSeekingValid || !isExperienceValid || !commitDaily || !commitWindow || !notTherapy || !reviewBeforePayment || !boundaries) {
+      if (!isNameValid) setErrorMessage("Please enter your name.");
       else if (!isEmailValid) setErrorMessage("Please enter a valid email address.");
-      else if (!isPhoneValid) setErrorMessage("Phone is required.");
-      else if (!isLocationValid) setErrorMessage("Location is required.");
-      else if (!isPatternValid) setErrorMessage("Please detail the pattern you wish to work with.");
-      else if (!isExperienceValid) setErrorMessage("Please describe your prior inner work experience.");
-      else if (!isWhyNowValid) setErrorMessage("Please answer why you want to enter the container now.");
-      else if (!commitDaily) setErrorMessage("Daily practice commitment is required.");
-      else if (!notTherapy) setErrorMessage("Aura Reset rules acknowledgement is required.");
-      else if (!paymentUpfront) setErrorMessage("Upfront payment acknowledgement is required.");
-      else if (!completeWithin60Days) setErrorMessage("Refund and extension policy agreement is required.");
-      
+      else if (!isPhoneValid) setErrorMessage("Please enter your phone number.");
+      else if (!isLocationValid) setErrorMessage("Please share your location.");
+      else if (!isBringingValid) setErrorMessage("Please share what is bringing you to Aura Reset now.");
+      else if (!isSeekingValid) setErrorMessage("Please share what kind of support you are seeking.");
+      else if (!isExperienceValid) setErrorMessage("Please share your prior experience with practice.");
+      else if (!commitDaily) setErrorMessage("Please confirm your daily practice commitment.");
+      else if (!commitWindow) setErrorMessage("Please confirm you can complete four sessions within the window.");
+      else if (!notTherapy) setErrorMessage("Please acknowledge the practice vs therapy distinction.");
+      else if (!reviewBeforePayment) setErrorMessage("Please acknowledge the review-before-payment process.");
+      else if (!boundaries) setErrorMessage("Please acknowledge the container boundaries.");
       setFormState("error");
       return;
     }
 
     setFormState("loading");
     setErrorMessage("");
-
     try {
       const response = await fetch("/api/apply", {
         method: "POST",
@@ -83,57 +70,31 @@ export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplica
           email: email.trim(),
           phone: phone.trim(),
           location: location.trim(),
-          pattern: pattern.trim(),
+          pattern: bringing.trim(),
           experience: experience.trim(),
-          whyNow: whyNow.trim(),
-          agreements: {
-            commitDaily,
-            notTherapy,
-            paymentUpfront,
-            completeWithin60Days,
-          }
+          whyNow: seeking.trim(),
+          anythingElse: anythingElse.trim(),
+          agreements: { commitDaily, commitWindow, notTherapy, reviewBeforePayment, boundaries },
         }),
       });
-
-      if (!response.ok) {
-        throw new Error("Failed to submit");
-      }
-
-      if (onSuccess) {
-        onSuccess();
-        return;
-      }
+      if (!response.ok) throw new Error("Failed");
+      if (onSuccess) { onSuccess(); return; }
       setFormState("success");
-    } catch (err) {
+    } catch {
       setFormState("error");
       setErrorMessage("The application did not submit. Please try again.");
     }
   };
 
-  const isNameInvalid = attemptedSubmit && name.trim().length === 0;
-  const isEmailInvalid = attemptedSubmit && !isValidEmail(email.trim());
-  const isPhoneInvalid = attemptedSubmit && phone.trim().length === 0;
-  const isLocationInvalid = attemptedSubmit && location.trim().length === 0;
-  const isPatternInvalid = attemptedSubmit && pattern.trim().length === 0;
-  const isExperienceInvalid = attemptedSubmit && experience.trim().length === 0;
-  const isWhyNowInvalid = attemptedSubmit && whyNow.trim().length === 0;
-
-  const isCommitDailyInvalid = attemptedSubmit && !commitDaily;
-  const isNotTherapyInvalid = attemptedSubmit && !notTherapy;
-  const isPaymentUpfrontInvalid = attemptedSubmit && !paymentUpfront;
-  const isCompleteWithin60DaysInvalid = attemptedSubmit && !completeWithin60Days;
+  const isInvalid = (cond: boolean) => attemptedSubmit && cond;
 
   if (formState === "success") {
     return (
       <div className={styles.modalSuccessState}>
         <div className={styles.successIcon}>✓</div>
-        <h3>Application Submitted</h3>
-        <p>
-          Thank you. Elizabeth reviews each application personally to ensure the container is aligned. If it is a good fit, you will receive next steps to schedule an approval call.
-        </p>
-        <button className="button button-aura" onClick={onCancel}>
-          Back to Site
-        </button>
+        <h3>Thank you for sharing</h3>
+        <p>Elizabeth reads each application with care. If the timing and format feel aligned, you’ll be invited to a conversation. No further action is needed right now.</p>
+        <button className="button button-aura" onClick={onCancel}>Return to site</button>
       </div>
     );
   }
@@ -141,216 +102,29 @@ export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplica
   return (
     <div>
       <h2 id="auraModalTitle">Apply for Aura Reset</h2>
-      <p className={styles.modalIntro} id="auraModalIntro">
-        Aura Reset is a private 40-day container ($1,500 USD) with a clear beginning and ending. Before payment, you’ll have a conversation with Elizabeth to sense whether the timing and format feel aligned. Please share a little about yourself below.
-      </p>
-      
-      <form 
-        className={styles.modalForm} 
-        onSubmit={handleSubmit}
-        noValidate
-        data-state={formState}
-      >
+      <p className={styles.modalIntro} id="auraModalIntro">Aura Reset is a private 40-day container ($1,500 USD) with a clear beginning and ending. Before payment, you’ll have a conversation with Elizabeth to sense whether the timing and format feel aligned.</p>
+      <form className={styles.modalForm} onSubmit={handleSubmit} noValidate data-state={formState}>
+        <div className={styles.field}><label htmlFor="appName">Name</label><input id="appName" name="appName" type="text" value={name} onChange={(e) => setName(e.target.value)} className={isInvalid(name.trim().length === 0) ? styles.isInvalid : ""} autoComplete="name" required aria-invalid={isInvalid(name.trim().length === 0)} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appEmail">Email</label><input id="appEmail" name="appEmail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={isInvalid(!isValidEmail(email.trim())) ? styles.isInvalid : ""} autoComplete="email" required aria-invalid={isInvalid(!isValidEmail(email.trim()))} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appPhone">Phone</label><input id="appPhone" name="appPhone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={isInvalid(phone.trim().length === 0) ? styles.isInvalid : ""} autoComplete="tel" required aria-invalid={isInvalid(phone.trim().length === 0)} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appLocation">Location (City, Country)</label><input id="appLocation" name="appLocation" type="text" value={location} onChange={(e) => setLocation(e.target.value)} className={isInvalid(location.trim().length === 0) ? styles.isInvalid : ""} required aria-invalid={isInvalid(location.trim().length === 0)} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appBringing">What is bringing you to Aura Reset now?</label><textarea id="appBringing" name="appBringing" rows={3} value={bringing} onChange={(e) => setBringing(e.target.value)} className={isInvalid(bringing.trim().length === 0) ? styles.isInvalid : ""} required aria-invalid={isInvalid(bringing.trim().length === 0)} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appSeeking">What kind of support or practice are you seeking?</label><textarea id="appSeeking" name="appSeeking" rows={3} value={seeking} onChange={(e) => setSeeking(e.target.value)} className={isInvalid(seeking.trim().length === 0) ? styles.isInvalid : ""} required aria-invalid={isInvalid(seeking.trim().length === 0)} disabled={formState === "loading"} /></div>
+        <div className={styles.field}><label htmlFor="appExperience">Prior experience with yoga, meditation, therapy, breathwork, or inner work</label><textarea id="appExperience" name="appExperience" rows={3} value={experience} onChange={(e) => setExperience(e.target.value)} className={isInvalid(experience.trim().length === 0) ? styles.isInvalid : ""} required aria-invalid={isInvalid(experience.trim().length === 0)} disabled={formState === "loading"} /></div>
         <div className={styles.field}>
-          <label htmlFor="appName">Name</label>
-          <input 
-            id="appName" 
-            name="appName" 
-            type="text" 
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className={isNameInvalid ? styles.isInvalid : ""}
-            autoComplete="name" 
-            required 
-            aria-invalid={isNameInvalid}
-            disabled={formState === "loading"}
-          />
+          <label>During the container</label>
+          <div className={styles.checkboxRow}><input type="checkbox" id="commitDailyCheckbox" checked={commitDaily} onChange={(e) => setCommitDaily(e.target.checked)} required disabled={formState === "loading"} /><label htmlFor="commitDailyCheckbox">I can commit to a consistent daily practice during the container.</label></div>
+          <div className={styles.checkboxRow}><input type="checkbox" id="commitWindowCheckbox" checked={commitWindow} onChange={(e) => setCommitWindow(e.target.checked)} required disabled={formState === "loading"} /><label htmlFor="commitWindowCheckbox">I can complete four private sessions within the agreed window.</label></div>
         </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appEmail">Email</label>
-          <input 
-            id="appEmail" 
-            name="appEmail" 
-            type="email" 
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={isEmailInvalid ? styles.isInvalid : ""}
-            autoComplete="email" 
-            required 
-            aria-invalid={isEmailInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appPhone">Phone</label>
-          <input 
-            id="appPhone" 
-            name="appPhone" 
-            type="tel" 
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className={isPhoneInvalid ? styles.isInvalid : ""}
-            autoComplete="tel" 
-            required 
-            aria-invalid={isPhoneInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appLocation">Location (City, Country)</label>
-          <input 
-            id="appLocation" 
-            name="appLocation" 
-            type="text" 
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className={isLocationInvalid ? styles.isInvalid : ""}
-            required 
-            aria-invalid={isLocationInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appPattern">What is the main pattern or block you want to work with?</label>
-          <textarea 
-            id="appPattern" 
-            name="appPattern" 
-            rows={3} 
-            value={pattern}
-            onChange={(e) => setPattern(e.target.value)}
-            className={isPatternInvalid ? styles.isInvalid : ""}
-            required 
-            aria-invalid={isPatternInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appExperience">Prior experience with yoga, meditation, therapy, or inner work</label>
-          <textarea 
-            id="appExperience" 
-            name="appExperience" 
-            rows={3} 
-            value={experience}
-            onChange={(e) => setExperience(e.target.value)}
-            className={isExperienceInvalid ? styles.isInvalid : ""}
-            required 
-            aria-invalid={isExperienceInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
-        <div className={styles.field}>
-          <label htmlFor="appWhyNow">Why are you ready for this container now?</label>
-          <textarea 
-            id="appWhyNow" 
-            name="appWhyNow" 
-            rows={3} 
-            value={whyNow}
-            onChange={(e) => setWhyNow(e.target.value)}
-            className={isWhyNowInvalid ? styles.isInvalid : ""}
-            required 
-            aria-invalid={isWhyNowInvalid}
-            disabled={formState === "loading"}
-          />
-        </div>
-        
+        <div className={styles.field}><label htmlFor="appAnythingElse">Anything Elizabeth should know before reviewing your application?</label><textarea id="appAnythingElse" name="appAnythingElse" rows={3} value={anythingElse} onChange={(e) => setAnythingElse(e.target.value)} disabled={formState === "loading"} placeholder="Optional" /></div>
         <fieldset className={styles.boundaryFieldset}>
-          <legend>Container Agreements</legend>
-          <p className={styles.fieldsetIntro}>Please confirm your commitment to the structural rules of the container:</p>
-          
-          <div className={styles.checkboxRow}>
-            <input 
-              type="checkbox" 
-              id="commitDailyCheckbox" 
-              name="commitDailyCheckbox" 
-              checked={commitDaily}
-              onChange={(e) => setCommitDaily(e.target.checked)}
-              className={isCommitDailyInvalid ? styles.isInvalid : ""}
-              required 
-              disabled={formState === "loading"}
-            />
-            <label htmlFor="commitDailyCheckbox">I can commit to 20 minutes of daily practice.</label>
-          </div>
-          
-          <div className={styles.checkboxRow}>
-            <input 
-              type="checkbox" 
-              id="notTherapyCheckbox" 
-              name="notTherapyCheckbox" 
-              checked={notTherapy}
-              onChange={(e) => setNotTherapy(e.target.checked)}
-              className={isNotTherapyInvalid ? styles.isInvalid : ""}
-              required 
-              disabled={formState === "loading"}
-            />
-            <label htmlFor="notTherapyCheckbox">
-              I understand that Aura Reset is a Kundalini Yoga and meditation practice container, not therapy, medical care, diagnosis, treatment, or crisis support.
-            </label>
-          </div>
-          
-          <div className={styles.checkboxRow}>
-            <input 
-              type="checkbox" 
-              id="paymentUpfrontCheckbox" 
-              name="paymentUpfrontCheckbox" 
-              checked={paymentUpfront}
-              onChange={(e) => setPaymentUpfront(e.target.checked)}
-              className={isPaymentUpfrontInvalid ? styles.isInvalid : ""}
-              required 
-              disabled={formState === "loading"}
-            />
-            <label htmlFor="paymentUpfrontCheckbox">
-              I understand that Aura Reset is $1,500 USD, paid in full, with no payment plans, no refunds, and no extensions.
-            </label>
-          </div>
-          
-          <div className={styles.checkboxRow}>
-            <input 
-              type="checkbox" 
-              id="completeWithin60DaysCheckbox" 
-              name="completeWithin60DaysCheckbox" 
-              checked={completeWithin60Days}
-              onChange={(e) => setCompleteWithin60Days(e.target.checked)}
-              className={isCompleteWithin60DaysInvalid ? styles.isInvalid : ""}
-              required 
-              disabled={formState === "loading"}
-            />
-            <label htmlFor="completeWithin60DaysCheckbox">
-              I understand that all four private sessions must be completed within 60 calendar days from payment, and unused sessions expire after that period.
-            </label>
-          </div>
+          <legend>Before you submit</legend>
+          <div className={styles.checkboxRow}><input type="checkbox" id="notTherapyCheckbox" checked={notTherapy} onChange={(e) => setNotTherapy(e.target.checked)} required disabled={formState === "loading"} /><label htmlFor="notTherapyCheckbox">I understand Aura Reset is a Kundalini Yoga and meditation practice container, not therapy, medical care, diagnosis, treatment, or crisis support.</label></div>
+          <div className={styles.checkboxRow}><input type="checkbox" id="reviewBeforePaymentCheckbox" checked={reviewBeforePayment} onChange={(e) => setReviewBeforePayment(e.target.checked)} required disabled={formState === "loading"} /><label htmlFor="reviewBeforePaymentCheckbox">I understand Aura Reset is reviewed before payment and may not be the right fit for every applicant.</label></div>
+          <div className={styles.checkboxRow}><input type="checkbox" id="boundariesCheckbox" checked={boundaries} onChange={(e) => setBoundaries(e.target.checked)} required disabled={formState === "loading"} /><label htmlFor="boundariesCheckbox">I understand the container has clear boundaries, scheduling expectations, and completion terms.</label></div>
         </fieldset>
-
-        <p className={`${styles.formMessage} ${
-          formState === "loading" ? styles.isLoading :
-          formState === "error" ? styles.isError : ""
-        }`} role="status" aria-live="polite">
-          {formState === "loading" && "Submitting your private client application…"}
-          {formState === "error" && errorMessage}
-        </p>
-        
-        <div className={styles.modalActions}>
-          <button 
-            className="button button-aura" 
-            type="submit" 
-            disabled={formState === "loading"}
-          >
-            {formState === "loading" ? "Submitting…" : "Submit Application"}
-          </button>
-          <button 
-            className="button button-secondary modal-cancel" 
-            type="button" 
-            onClick={onCancel}
-            disabled={formState === "loading"}
-          >
-            Cancel
-          </button>
-        </div>
+        <p className={`${styles.formMessage} ${formState === "error" ? styles.isError : ""}`} role="status" aria-live="polite">{formState === "error" && errorMessage}{formState === "loading" && "Submitting your application…"}</p>
+        <div className={styles.modalActions}><button className="button button-aura" type="submit" disabled={formState === "loading"}>{formState === "loading" ? "Submitting…" : "Submit Application"}</button><button className="button button-secondary modal-cancel" type="button" onClick={onCancel} disabled={formState === "loading"}>Cancel</button></div>
       </form>
     </div>
   );

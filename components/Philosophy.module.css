@@ -1,0 +1,52 @@
+.philosophySection {
+  background: var(--ea-bg-warm);
+  border-block: 1px solid var(--ea-border);
+}
+.philosophyGrid {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .philosophyGrid { grid-template-columns: 1.05fr 0.95fr; }
+}
+.copyStack { display: grid; gap: 16px; }
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--ea-muted);
+  line-height: 1.6;
+}
+.list li::before {
+  content: "—";
+  color: var(--ea-sage);
+  font-weight: 500;
+  margin-top: 1px;
+}
+.imageCard {
+  border-radius: var(--ea-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-card);
+  background: var(--ea-surface);
+}
+.imageCard img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.caption {
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ea-muted);
+  background: var(--ea-surface);
+  border-top: 1px solid var(--ea-border);
+}

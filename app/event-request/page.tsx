@@ -1,26 +1,11 @@
-"use client";
+import type { Metadata } from "next";
+import EventRequestClient from "./EventRequestClient";
 
-import React from "react";
-import { useRouter } from "next/navigation";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
-import EventRequestForm from "../../components/EventRequestForm";
+export const metadata: Metadata = {
+  title: "Event Request | Elizabeth Andrews",
+  description: "Invite Elizabeth Andrews to guide a group session, retreat, private event, or ceremonial practice space.",
+};
 
-export default function EventRequestPage() {
-  const router = useRouter();
-
-  return (
-    <>
-      <Header />
-      <main style={{ paddingBlock: "var(--ea-section-y-desktop)", minHeight: "60vh", background: "var(--ea-surface)" }}>
-        <div className="container" style={{ maxWidth: "720px", marginInline: "auto" }}>
-          <EventRequestForm
-            onCancel={() => router.push("/")}
-            onSuccess={() => router.push("/thank-you-application")}
-          />
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
+export default function Page() {
+  return <EventRequestClient />;
 }

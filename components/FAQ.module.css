@@ -1,63 +1,48 @@
-.faqGrid {
-  display: grid;
-  gap: var(--ea-space-md);
-}
-
-.faqHeadingStack {
-  margin-bottom: var(--ea-space-lg);
-}
-
+.faqSection { background: var(--ea-bg-warm); border-block: 1px solid var(--ea-border); }
+.headingStack { display: grid; gap: 8px; margin-bottom: 24px; max-width: 640px; }
+.faqGrid { display: grid; gap: 12px; max-width: 760px; }
 .faqItem {
   background: var(--ea-surface);
   border: 1px solid var(--ea-border);
-  border-radius: var(--ea-radius-sm);
+  border-radius: var(--ea-radius-md);
   overflow: hidden;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
 }
-
+.faqItem:hover { border-color: var(--ea-border-strong); box-shadow: var(--ea-shadow-soft); }
+.isOpen { border-color: var(--ea-border-strong); box-shadow: var(--ea-shadow-soft); }
 .faqTrigger {
+  width: 100%;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
   background: transparent;
   border: 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--ea-ink);
   cursor: pointer;
-  display: flex;
-  font-weight: 700;
-  justify-content: space-between;
-  min-height: 62px;
-  padding: 18px 20px;
-  text-align: left;
-  width: 100%;
 }
-
-.faqTrigger:hover {
-  background: color-mix(in srgb, var(--ea-surface), var(--ea-primary-soft) 22%);
-}
-
 .faqTrigger span:last-child {
-  color: var(--ea-primary);
-  font-size: 22px;
-  line-height: 1;
-  transition: color 160ms var(--ea-ease-out), transform 180ms var(--ea-ease-out);
-}
-
-.isOpen .faqTrigger span:last-child {
-  transform: rotate(180deg);
-}
-
-.faqPanel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ea-surface-soft);
   color: var(--ea-muted);
-  padding: 0 20px 20px;
-  animation: ea-state-rise 180ms var(--ea-ease-out) both;
+  font-size: 14px;
+  transition: transform 150ms ease, background 150ms ease;
 }
-
-@media (min-width: 760px) {
-  .faqGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faqPanel {
-    animation: none !important;
-  }
+.isOpen .faqTrigger span:last-child { transform: rotate(45deg); background: var(--ea-sage-soft); color: var(--ea-primary); }
+.faqPanel {
+  padding: 0 20px 18px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ea-muted);
 }

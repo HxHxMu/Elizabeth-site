@@ -1,0 +1,36 @@
+.quoteSection {
+  background: var(--ea-bg-warm);
+  border-block: 1px solid var(--ea-border);
+  text-align: center;
+  padding-block: clamp(48px, 7vh, 80px);
+}
+.quoteCard {
+  max-width: 780px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+}
+.quoteMark {
+  font-family: var(--ea-font-serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ea-sage);
+  opacity: 0.7;
+}
+.quoteText {
+  font-family: var(--ea-font-serif);
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ea-ink);
+  text-wrap: balance;
+}
+.quoteCite {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ea-muted-soft);
+  font-style: normal;
+  font-family: var(--ea-font-sans);
+}

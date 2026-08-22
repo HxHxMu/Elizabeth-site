@@ -35,13 +35,13 @@ We use the information we collect to:
 
 This site may use the following third-party services, each of which processes data under its own privacy terms:
 
-- **Website platform:** Wix
-- **Payment processing:** Stripe or Wix Payments
+- **Website platform:** Next.js (hosted on Vercel or similar)
+- **Payment processing:** Stripe
 - **Scheduling:** Calendly
-- **Forms:** Wix Forms, Tally, or Typeform
-- **Email delivery:** Wix Email Marketing, Mailchimp, ConvertKit, or Klaviyo
+- **Forms:** Tally, Typeform, or embedded forms
+- **Email delivery:** Mailchimp, ConvertKit, or Klaviyo
 - **Messaging:** Telegram, Voxer, or WhatsApp (for active Aura Reset clients only)
-- **Analytics:** [Analytics provider — e.g. Google Analytics, Wix Analytics]
+- **Analytics:** [Analytics provider — e.g. Google Analytics]
 
 Elizabeth does not directly store payment card data. All payment information is processed and secured by the payment provider.
 

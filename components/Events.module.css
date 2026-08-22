@@ -1,48 +1,30 @@
-.events {
-  background: var(--ea-surface);
-}
-
+.eventsSection { background: var(--ea-bg); }
 .eventsGrid {
   display: grid;
-  gap: var(--ea-grid-gap);
+  gap: clamp(28px, 4vw, 40px);
+  align-items: start;
 }
-
-.copyStack {
-  display: grid;
-  gap: var(--ea-space-md);
+@media (min-width: 900px) {
+  .eventsGrid { grid-template-columns: 1.1fr 0.9fr; }
 }
-
+.copyStack { display: grid; gap: 16px; }
 .eventMini {
   display: grid;
-  gap: var(--ea-space-md);
+  gap: 0;
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ea-shadow-soft);
 }
-
 .eventRow {
-  border-top: 1px solid var(--ea-border);
   display: flex;
-  gap: 16px;
   justify-content: space-between;
-  padding-top: 14px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ea-border);
+  font-size: 14px;
 }
-
-.eventRow span {
-  color: var(--ea-muted);
-}
-
-.eventRow strong {
-  color: var(--ea-ink);
-  font-weight: 500;
-}
-
-@media (min-width: 760px) {
-  .eventsGrid {
-    align-items: center;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.82fr);
-  }
-}
-
-@media (min-width: 760px) and (max-width: 899px) {
-  .eventsGrid {
-    grid-template-columns: 1fr;
-  }
-}
+.eventRow:last-child { border-bottom: 0; }
+.eventRow strong { font-weight: 600; color: var(--ea-ink); font-size: 13px; }
+.eventRow span { color: var(--ea-muted); text-align: right; }

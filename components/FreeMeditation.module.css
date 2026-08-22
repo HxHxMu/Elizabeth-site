@@ -1,160 +1,69 @@
-.freeSection {
-  background: var(--ea-bg);
-}
-
+.freeSection { background: var(--ea-bg); }
 .freeGrid {
   display: grid;
-  gap: var(--ea-grid-gap);
-}
-
-.copyStack {
-  display: grid;
-  gap: var(--ea-space-md);
-}
-
-.eyebrow {
-  color: var(--ea-primary);
-}
-
-.microList {
-  display: grid;
-  gap: 10px;
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.microList li {
-  color: var(--ea-ink);
-  font-size: 16px;
-  line-height: 1.45;
-  padding-left: 20px;
-  position: relative;
-}
-
-.microList li::before {
-  background: var(--ea-primary);
-  border-radius: 50%;
-  content: "";
-  height: 6px;
-  left: 0;
-  position: absolute;
-  top: 0.72em;
-  width: 6px;
-}
-
-/* Form Styles */
-.formCard {
-  display: grid;
-  gap: var(--ea-space-md);
-}
-
-.formCard[data-state="loading"] {
-  cursor: wait;
-}
-
-.formCard[data-state="loading"] .field {
-  opacity: 0.76;
-}
-
-.field {
-  display: grid;
-  gap: 8px;
-}
-
-.field label {
-  color: var(--ea-ink);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.field input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--ea-border);
-  border-radius: 0;
-  color: var(--ea-ink);
-  min-height: 48px;
-  padding: 10px 0;
-  width: 100%;
-  transition: border-color var(--ea-transition-duration) var(--ea-ease-luxury);
-}
-
-.field input:focus {
-  outline: none;
-  border-bottom-color: var(--ea-primary);
-}
-
-.field input.isInvalid {
-  border-bottom-color: var(--ea-danger);
-  box-shadow: none;
-}
-
-.checkboxRow {
-  display: grid;
-  grid-template-columns: 24px 1fr;
+  gap: clamp(28px, 4vw, 40px);
   align-items: start;
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-lg);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--ea-shadow-card);
+}
+@media (min-width: 900px) {
+  .freeGrid { grid-template-columns: 1fr 0.95fr; }
+}
+.copyStack { display: grid; gap: 16px; }
+.microList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
   gap: 10px;
 }
-
-.checkboxRow input[type="checkbox"] {
-  accent-color: var(--ea-primary);
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
-  cursor: pointer;
-}
-
-.checkboxRow input[type="checkbox"].isInvalid {
-  outline: 2px solid var(--ea-danger);
-  outline-offset: 3px;
-}
-
-.checkboxRow input[type="checkbox"].isInvalid + label {
-  color: var(--ea-danger);
-}
-
-.checkboxRow label {
-  color: var(--ea-ink);
-  font-size: 14px;
-  line-height: 1.4;
-  cursor: pointer;
-  user-select: none;
-}
-
-.formMessage {
-  color: var(--ea-danger);
-  font-size: 14px;
-  min-height: 22px;
-}
-
-.formMessage.isLoading {
+.microList li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
   color: var(--ea-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: 0;
 }
-
-.formMessage.isSuccess {
-  color: var(--ea-success);
+.microList li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ea-sage-soft);
+  color: var(--ea-primary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
 }
-
-.formMessage.isError {
-  color: var(--ea-danger);
+.formCard {
+  background: var(--ea-bg-warm);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-md);
+  padding: clamp(20px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+  box-shadow: var(--ea-shadow-soft);
 }
-
-.formMessage:not(:empty) {
-  animation: ea-state-rise 180ms var(--ea-ease-out) both;
+.formCard h3 {
+  font-family: var(--ea-font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ea-ink);
+  margin: 0;
 }
-
-@media (min-width: 760px) {
-  .freeGrid {
-    align-items: center;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.82fr);
-  }
-}
-
-@media (min-width: 760px) and (max-width: 899px) {
-  .freeGrid {
-    grid-template-columns: 1fr;
-  }
-}
+.field { display: grid; gap: 6px; }
+.checkboxRow { display: flex; gap: 12px; align-items: flex-start; }
+.formMessage { min-height: 20px; font-size: 13px; line-height: 1.5; margin: 0; }
+.isError { color: #8a3d32; }
+.isSuccess { color: var(--ea-success); }
+.isLoading { color: var(--ea-muted); }
+.isInvalid { border-color: #8a3d32 !important; }

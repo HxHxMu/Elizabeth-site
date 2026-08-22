@@ -3,14 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
-import Invitation from "../components/Invitation";
-import About from "../components/About";
-import Testimonial from "../components/Testimonial";
+import Quote from "../components/Quote";
+import Intro from "../components/Intro";
+import Philosophy from "../components/Philosophy";
 import FreeMeditation from "../components/FreeMeditation";
+import Testimonial from "../components/Testimonial";
 import AuraReset from "../components/AuraReset";
-import FitSection from "../components/FitSection";
 import Events from "../components/Events";
 import FAQ from "../components/FAQ";
+import FinalCTA from "../components/FinalCTA";
 import Footer from "../components/Footer";
 import StickyMobileCTA from "../components/StickyMobileCTA";
 import Modal from "../components/Modal";
@@ -21,101 +22,52 @@ export default function Home() {
   const [isAuraOpen, setIsAuraOpen] = useState(false);
   const [isEventOpen, setIsEventOpen] = useState(false);
 
-  // Scroll reveal IntersectionObserver logic
   useEffect(() => {
-    const revealItems = document.querySelectorAll(".scroll-reveal-item");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
+    const items = document.querySelectorAll(".scroll-reveal-item");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
       return;
     }
-
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            io.unobserve(entry.target);
           }
         });
       },
-      {
-        rootMargin: "0px 0px -12% 0px",
-        threshold: 0.14,
-      }
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
     );
-
-    revealItems.forEach((item, index) => {
-      // Add standard scroll-reveal class for styling
-      item.classList.add("scroll-reveal");
-      // Set incremental delay
-      (item as HTMLElement).style.setProperty(
-        "--reveal-delay",
-        `${Math.min(index % 4, 3) * 70}ms`
-      );
-      observer.observe(item);
+    items.forEach((el, i) => {
+      el.classList.add("scroll-reveal");
+      (el as HTMLElement).style.setProperty("--reveal-delay", `${Math.min(i % 4, 3) * 70}ms`);
+      io.observe(el);
     });
-
-    return () => {
-      revealItems.forEach((item) => observer.unobserve(item));
-    };
+    return () => items.forEach((el) => io.unobserve(el));
   }, []);
 
   return (
     <>
       <Header />
-      
       <main id="top">
-        {/* Hero section loads immediately without scroll reveal */}
-        <Hero onApplyClick={() => setIsAuraOpen(true)} />
-        
-        {/* Remaining sections fade/slide in on scroll */}
-        <div className="scroll-reveal-item">
-          <Invitation />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <About />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <Testimonial />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <FreeMeditation />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <AuraReset onApplyClick={() => setIsAuraOpen(true)} />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <FitSection />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <Events onEventClick={() => setIsEventOpen(true)} />
-        </div>
-        
-        <div className="scroll-reveal-item">
-          <FAQ />
-        </div>
+        <Hero />
+        <Quote />
+        <div className="scroll-reveal-item"><Intro /></div>
+        <div className="scroll-reveal-item"><Philosophy /></div>
+        <div className="scroll-reveal-item"><FreeMeditation /></div>
+        <div className="scroll-reveal-item"><Testimonial /></div>
+        <div className="scroll-reveal-item"><AuraReset /></div>
+        <div className="scroll-reveal-item"><Events /></div>
+        <div className="scroll-reveal-item"><FAQ /></div>
+        <FinalCTA />
       </main>
-
-      <div className="scroll-reveal-item">
-        <Footer />
-      </div>
-
+      <Footer />
       <StickyMobileCTA />
-
-      {/* Modal 1: Aura Reset Application */}
       <Modal isOpen={isAuraOpen} onClose={() => setIsAuraOpen(false)}>
         <AuraApplicationForm onCancel={() => setIsAuraOpen(false)} />
       </Modal>
-
-      {/* Modal 2: Event Request */}
       <Modal isOpen={isEventOpen} onClose={() => setIsEventOpen(false)}>
         <EventRequestForm onCancel={() => setIsEventOpen(false)} />
       </Modal>
