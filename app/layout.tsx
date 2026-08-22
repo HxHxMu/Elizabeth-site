@@ -16,8 +16,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Elizabeth Andrews / Gian Nihal",
-  description: "A structured Kundalini Yoga and meditation practice container with Elizabeth Andrews / Gian Nihal.",
+  title: "Elizabeth Andrews / Gian Nihal — Come Home to Your Breath",
+  description: "Kundalini Yoga, meditation, breathwork and sound with Elizabeth Andrews. A gentle 11-day meditation and private practice containers — come as you are.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

@@ -79,17 +79,22 @@ export default function FreeMeditation({ onSuccess }: FreeMeditationProps) {
     <section className={`section ${styles.freeSection}`} id="free-meditation">
       <div className={`container ${styles.freeGrid} panel`}>
         <div className={styles.copyStack}>
-          <p className="eyebrow hero-eyebrow">Start here</p>
-          <h2>Start with the Free 11-Day Meditation</h2>
-          <p className="lead">A simple daily entry point before deeper private work.</p>
+          <p className="eyebrow hero-eyebrow">A gentle place to begin</p>
+          <h2>A Gentle Place to Begin</h2>
           <p className="body-copy">
-            For 11 days, you&apos;ll receive a short practice prompt and a grounded note from Elizabeth to help you begin, repeat, and stay with the practice.
+            If you’re new to meditation, or simply ready to return to a consistent practice, this free 11-day journey is a beautiful place to start.
           </p>
+          <p className="body-copy">Each morning you’ll receive:</p>
           <ul className={styles.microList}>
-            <li>A short daily meditation prompt</li>
-            <li>A simple breath or mantra focus</li>
-            <li>A grounded note from Elizabeth to help you stay with the practice</li>
+            <li>A guided meditation, approximately 10 minutes</li>
+            <li>A simple breath, mantra, or reflection</li>
+            <li>A personal note from Elizabeth to help you stay connected to your practice</li>
           </ul>
+          <p className="body-copy">
+            No pressure.<br />
+            No perfection.<br />
+            Just one breath, one day at a time.
+          </p>
         </div>
         
         <form 
@@ -162,7 +167,7 @@ export default function FreeMeditation({ onSuccess }: FreeMeditationProps) {
             type="submit" 
             disabled={formState === "loading"}
           >
-            {formState === "loading" ? "Sending…" : "Start the Free 11-Day Meditation"}
+            {formState === "loading" ? "Sending…" : "Begin Your Free 11-Day Meditation"}
           </button>
           
           <p className="small">You&apos;ll receive the 11-day sequence by email. Unsubscribe anytime.</p>

@@ -12,7 +12,7 @@ export default function Footer() {
             <span className={styles.imprintLast}>Andrews</span>
           </div>
           <p className={styles.footerTagline}>
-            Kundalini Yoga, meditation, private practice containers, and selected group experiences.
+            Kundalini Yoga, meditation, breathwork, sound, private practice containers, and selected group experiences.
           </p>
           <a 
             className={styles.footerSocial} 

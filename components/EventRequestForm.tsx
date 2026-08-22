@@ -148,7 +148,7 @@ export default function EventRequestForm({ onCancel, onSuccess }: EventRequestFo
     <div>
       <h2 id="eventModalTitle">Submit an Event Request</h2>
       <p className={styles.modalIntro} id="eventModalIntro">
-        Invite Elizabeth to lead a group session, workshop, retreat, or ceremonial practice. Event inquiries must include budget details before review.
+        Invite Elizabeth to guide a group, retreat, private gathering, or ceremonial practice space. These requests are reviewed with care — please include your budget so the intention and format can be considered with discernment.
       </p>
       
       <form 

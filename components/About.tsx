@@ -13,16 +13,21 @@ export default function About() {
           decoding="async" 
         />
         <div className="copy-stack">
-          <p className="eyebrow">The guide</p>
-          <h2>A clear container for serious practice.</h2>
+          <p className="eyebrow">Philosophy</p>
+          <h2>Ancient Practices. Modern Lives.</h2>
           <p className="body-copy">
-            Elizabeth&apos;s work is for women who want structure, consistency, and direct spiritual practice - not another loose collection of techniques.
+            Through Kundalini Yoga, meditation, breathwork, mantra, movement, and sound, Elizabeth helps people rediscover the intelligence already living inside their bodies.
           </p>
           <p className="body-copy">
-            Her sessions combine Kundalini Yoga, breathwork, mantra, kriya, meditation, and grounded accountability so practice can become a lived rhythm.
+            There is no expectation to become more spiritual.
           </p>
           <p className="body-copy">
-            The container is respectful, focused, and bounded. No chasing. No open-ended emotional labor. No casual drop-in dynamic.
+            No pressure to perform.<br />
+            No perfect posture.<br />
+            No dogma.
+          </p>
+          <p className="body-copy">
+            Just a consistent rhythm that gently brings people back to themselves.
           </p>
         </div>
       </div>

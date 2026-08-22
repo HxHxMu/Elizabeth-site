@@ -21,16 +21,22 @@ export default function Hero({ onApplyClick }: HeroProps) {
       <div className={`container ${styles.heroGrid}`}>
         <div className={styles.copyStack}>
           <p className={`eyebrow ${styles.eyebrow}`}>
-            Kundalini Yoga + meditation for women ready for daily practice
+            Kundalini Yoga, Meditation, Breathwork & Sound
           </p>
           <h1 className={styles.headline}>
-            A structured Kundalini practice for women ready to return to themselves.
+            Come Home to Your Breath.
           </h1>
           <p className={`lead ${styles.leadText}`}>
-            Elizabeth Andrews, also known as Gian Nihal, guides women through breath, mantra, kriya, meditation, and daily energetic discipline.
+            There is a rhythm beneath the noise.
           </p>
           <p className={`body-copy ${styles.subcopy}`}>
-            Begin with the free 11-day meditation. If the work feels aligned, apply for the private 40-Day Aura Reset.
+            Beneath the schedules, the striving, the endless information, and the expectations of daily life, there is a quieter rhythm that has been with you from the very beginning.
+          </p>
+          <p className={`body-copy ${styles.subcopy}`}>
+            Through breath, meditation, movement, and sound, this free 11-day journey offers a simple invitation: to pause, listen, and reconnect with yourself, one day at a time.
+          </p>
+          <p className={`body-copy ${styles.subcopy}`}>
+            No experience is necessary. Just come as you are.
           </p>
           <div className={styles.actionRow}>
             <a 
@@ -38,26 +44,23 @@ export default function Hero({ onApplyClick }: HeroProps) {
               href="#free-meditation"
               onClick={handleStartMeditation}
             >
-              Start the Free 11-Day Meditation
+              Begin Your Free 11-Day Meditation
             </a>
             <Link 
               className="button button-secondary" 
               href="/apply-aura-reset"
               id="secondaryCTA"
             >
-              Apply for Aura Reset
+              Learn About Aura Reset
             </Link>
           </div>
-          <p className={styles.capacityNote}>
-            Private client capacity is intentionally limited to two women per month.
-          </p>
         </div>
         
         <div className={styles.portraitWrap}>
           <img 
             className={styles.portraitCard} 
-            src="/assets/elizabeth-portrait.jpeg" 
-            alt="Elizabeth Andrews in meditation" 
+            src="/assets/elizabeth-white.jpeg" 
+            alt="Elizabeth Andrews smiling, direct gaze" 
             fetchPriority="high"
           />
         </div>

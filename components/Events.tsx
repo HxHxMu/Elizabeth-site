@@ -19,12 +19,15 @@ export default function Events({ onEventClick }: EventsProps) {
       <div className={`container ${styles.eventsGrid}`}>
         <div className={styles.copyStack}>
           <p className="eyebrow">Gatherings</p>
-          <h2>Invite Elizabeth to guide a group or event.</h2>
+          <h2>Invite Elizabeth to Guide a Group or Event</h2>
           <p className="lead">
-            Elizabeth is available for selected group sessions, retreats, private events, and ceremonial practice spaces. Event inquiries are reviewed separately from private client applications.
+            Elizabeth is available for selected group sessions, retreats, private events, and ceremonial practice spaces.
           </p>
           <p className="body-copy">
-            Event inquiries must include date, location, group size, session length, and budget before review.
+            These gatherings are reviewed with care to make sure the setting, intention, and format are aligned.
+          </p>
+          <p className="body-copy">
+            Please share your date, location, group size, session length, and budget so the request can be reviewed with discernment.
           </p>
           <Link 
             className="button button-secondary" 

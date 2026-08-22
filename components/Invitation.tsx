@@ -86,13 +86,25 @@ export default function Invitation() {
           </button>
         </div>
         <div className={`copy-stack ${styles.invitationCopy}`}>
-          <p className="eyebrow">Personal invitation</p>
-          <h2>A short hello before you begin.</h2>
-          <p className="lead">
-            Elizabeth&apos;s invitation is simple: begin with daily practice before deciding whether a private container is right.
+          <p className="eyebrow">Welcome</p>
+          <h2>Hi, I’m Elizabeth.</h2>
+          <p className="body-copy">
+            For nearly a decade, I’ve had the privilege of guiding people through Kundalini Yoga, meditation, breathwork, and sound healing.
           </p>
           <p className="body-copy">
-            Watch her welcome, then start with the free 11-day meditation. If the rhythm feels aligned, the Aura Reset application is the next step.
+            My students come from many walks of life. Some are physicians navigating burnout. Some are yoga teachers searching for authenticity. Some are entrepreneurs carrying too much. Others simply want a place where they can slow down and breathe.
+          </p>
+          <p className="body-copy">
+            No matter what brings you here, you’ll be welcomed just as you are.
+          </p>
+          <p className="body-copy">
+            My approach is rooted in a simple belief:
+          </p>
+          <p className="body-copy">
+            <em>Come as you are.<br />Honor your body.</em>
+          </p>
+          <p className="body-copy">
+            Together we’ll explore practices that help you reconnect with your breath, cultivate awareness, and discover a rhythm that supports your everyday life.
           </p>
           <div className={styles.actionRow}>
             <a 
@@ -100,7 +112,7 @@ export default function Invitation() {
               href="#free-meditation"
               onClick={handleStartMeditation}
             >
-              Start the Free 11-Day Meditation
+              Begin Your Free 11-Day Meditation
             </a>
           </div>
           <p className="small">

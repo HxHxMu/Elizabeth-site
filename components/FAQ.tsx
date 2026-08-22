@@ -18,27 +18,27 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: "experience",
     question: "Do I need Kundalini experience?",
-    answer: "No. Prior practice can help, but the more important question is whether you can commit to the container."
+    answer: "No experience is necessary. What matters most is curiosity, willingness to practice, and a rhythm you can return to. Just come as you are."
   },
   {
     id: "application",
     question: "Why is there an application?",
-    answer: "Elizabeth only works with two private clients per month. The application helps protect her time and make sure the container is aligned before anyone pays."
+    answer: "Aura Reset is a small, carefully held container. The conversation before we begin helps us both listen for whether the timing, intention, and format feel aligned."
   },
   {
     id: "installments",
     question: "Can I pay in installments?",
-    answer: "No. Aura Reset is paid in full."
+    answer: "Aura Reset is paid in full before we begin. This helps honor the clear beginning and ending of the container."
   },
   {
     id: "missed",
     question: "What if I miss sessions?",
-    answer: "All sessions must be completed within 60 calendar days. Unused sessions expire after that window."
+    answer: "Sessions are held within 60 calendar days from payment. This window helps keep the rhythm consistent and supportive."
   },
   {
     id: "after-apply",
     question: "What happens after I apply?",
-    answer: "Elizabeth reviews the application. If it appears aligned, you will receive next steps for an approval call."
+    answer: "Elizabeth reads each application with care. If it feels aligned, you’ll be invited to a conversation to explore next steps together."
   }
 ];
 
@@ -58,8 +58,8 @@ export default function FAQ() {
     <section className="section faq" id="faq">
       <div className="container">
         <div className={`copy-stack ${styles.faqHeadingStack}`}>
-          <p className="eyebrow">FAQ</p>
-          <h2>Clear before you apply.</h2>
+          <p className="eyebrow">Questions</p>
+          <h2>A few gentle questions.</h2>
         </div>
         
         <div className={styles.faqGrid}>

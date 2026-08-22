@@ -142,7 +142,7 @@ export default function AuraApplicationForm({ onCancel, onSuccess }: AuraApplica
     <div>
       <h2 id="auraModalTitle">Apply for Aura Reset</h2>
       <p className={styles.modalIntro} id="auraModalIntro">
-        The 40-Day Aura Reset is a private, paid-in-full container ($1,500 USD) limited to two clients per month. Please complete the application below to check alignment.
+        Aura Reset is a private 40-day container ($1,500 USD) with a clear beginning and ending. Before payment, you’ll have a conversation with Elizabeth to sense whether the timing and format feel aligned. Please share a little about yourself below.
       </p>
       
       <form 

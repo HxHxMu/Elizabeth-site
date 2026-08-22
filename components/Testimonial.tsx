@@ -6,8 +6,8 @@ export default function Testimonial() {
     <section className={`section section-tight ${styles.testimonial}`}>
       <div className="container">
         <blockquote className={styles.testimonialCard}>
-          <p>Elizabeth’s practice gave me structure when I could not find it on my own.</p>
-          <cite>Private client</cite>
+          <p>“Breath is the first rhythm we ever knew and the last companion we’ll ever have.”</p>
+          <cite>— Elizabeth</cite>
         </blockquote>
       </div>
     </section>
