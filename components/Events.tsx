@@ -7,10 +7,10 @@ export default function Events() {
     <section className={`section ${styles.eventsSection}`} id="events">
       <div className={`container ${styles.eventsGrid}`}>
         <div className={styles.copyStack}>
-          <p className="eyebrow">Private Kundalini Yoga & Sound Healing Sessions</p>
-          <h2>Invite Elizabeth to Guide a Group or Event</h2>
-          <p className="body-copy">Elizabeth is available for private Kundalini Yoga sessions, meditation coaching, sound healing sessions, retreats, and ceremonial practice spaces. These gatherings are reviewed with care to make sure the setting, intention, and format are aligned.</p>
-          <p className="body-copy">Please share your date, location, group size, session length, and budget so the request can be reviewed with discernment.</p>
+          <p className="eyebrow">PRIVATE KUNDALINI YOGA & SOUND HEALING SESSIONS</p>
+          <h2>Invite Elizabeth to Guide a Group or Event in Palm Beach County</h2>
+          <p className="body-copy">Elizabeth is available for private in-home Kundalini Yoga sessions, studio gatherings at Atha Yoga Shala in Delray Beach, corporate retreats, sound baths, and ceremonial practice spaces throughout Palm Beach County, South Florida, and select travel destinations. These gatherings are reviewed with care to make sure the setting, intention, and format are aligned.</p>
+          <p className="body-copy">Please share your date, location (city or venue in Palm Beach County), group size, session length, and budget so the request can be reviewed with discernment.</p>
           <Link className="button button-secondary" href="/event-request" id="eventCTA">Submit an Event Request</Link>
         </div>
         <div className={styles.eventMini} aria-label="Event details">

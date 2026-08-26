@@ -42,11 +42,11 @@ export default function Intro() {
           <img className={styles.portrait} src="/assets/elizabeth-teaching.jpeg" alt="Elizabeth teaching and holding space in a warm, natural setting" loading="lazy" decoding="async" />
         </div>
         <div className={styles.copyStack}>
-          <p className="eyebrow">Kundalini Yoga Instructor</p>
+          <p className="eyebrow">KUNDALINI YOGA & SOUND HEALING IN SOUTH FLORIDA</p>
           <h2>Hi, I’m Elizabeth.</h2>
-          <p className="body-copy">For nearly a decade, I’ve had the privilege of guiding people as a Kundalini Yoga Instructor through private meditation coaching, breathwork, and sound healing sessions.</p>
-          <p className="body-copy">My students come from many walks of life. Some are physicians navigating burnout. Some are yoga teachers searching for authenticity. Some are entrepreneurs carrying too much. Others simply want a place where they can slow down and breathe.</p>
-          <p className="body-copy">No matter what brings you here, you’ll be welcomed just as you are.</p>
+          <p className="body-copy">For nearly a decade, I’ve had the privilege of guiding people as a Level 2 certified Kundalini Yoga Instructor through private meditation coaching, breathwork, and sound healing sessions across Palm Beach County, as well as teaching group classes at Atha Yoga Shala in Delray Beach and working with clients online.</p>
+          <p className="body-copy">My students come from many walks of life. Some are South Florida physicians navigating burnout. Some are yoga teachers searching for authenticity. Some are entrepreneurs carrying too much. Others simply want a grounded space in West Palm Beach, Delray Beach, or Boca Raton where they can slow down and breathe.</p>
+          <p className="body-copy">Whether we meet in your home for private concierge guidance, in a studio space, or virtually, you’ll be welcomed just as you are.</p>
           <p className="body-copy">My approach is rooted in a simple belief:</p>
           <div className={styles.belief}>
             <span>Come as you are.</span>

@@ -16,11 +16,11 @@ export default function Hero() {
     <section className={styles.heroSection}>
       <div className={`container ${styles.heroGrid}`}>
         <div className={styles.copyStack}>
-          <p className={styles.eyebrow}>Kundalini Yoga Instructor · Private Meditation Coaching · Sound Healing Sessions</p>
+          <p className={styles.eyebrow}>KUNDALINI YOGA INSTRUCTOR · PRIVATE CONCIERGE SESSIONS · SOUND HEALING IN PALM BEACH COUNTY & ONLINE</p>
           <h1 className={styles.headline}>Come Home to Your Breath.</h1>
           <p className={styles.leadText}>There is a rhythm beneath the noise.</p>
           <p className={styles.subcopy}>
-            Beneath the schedules, the striving, and the expectations of daily life, there is a quieter rhythm that has been with you from the beginning. This free 11-day journey is a simple invitation to pause, listen, and reconnect — one breath at a time.
+            Beneath the schedules, the striving, and the expectations of daily life, there is a quieter rhythm that has been with you from the beginning. Whether joining private sessions in Palm Beach County, practicing at Atha Yoga Shala in Delray Beach, or connecting virtually from anywhere, this free 11-day journey is a simple invitation to pause, listen, and reconnect — one breath at a time.
           </p>
           <p className={styles.subcopy}>No experience is necessary. Just come as you are.</p>
           <div className={styles.actionRow}>
