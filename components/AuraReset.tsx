@@ -23,16 +23,8 @@ export default function AuraReset() {
           <div className={styles.pricingRow}>
             <div><strong>Investment</strong></div>
             <div className={styles.price}>$1,500 USD<span style={{ display: "block", fontWeight: 400, fontSize: 12, color: "var(--ea-muted-soft)" }}>Paid in full</span></div>
-            <div>
-              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                Inquire for Concierge
-              </Link>
-            </div>
-            <div>
-              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-                Inquire for Group
-              </Link>
-            </div>
+            <div>Custom — inquire</div>
+            <div>Custom — inquire</div>
           </div>
           <div className={styles.pricingRow}>
             <div><strong>Format</strong></div>
