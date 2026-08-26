@@ -1,4 +1,9 @@
 .auraSection { background: var(--ea-bg-warm); border-block: 1px solid var(--ea-border); }
+.compareSection {
+  background: var(--ea-bg);
+  border-top: 1px solid var(--ea-border);
+  border-bottom: 1px solid var(--ea-border);
+}
 .auraGrid {
   display: grid;
   gap: clamp(28px, 4vw, 40px);
@@ -121,4 +126,67 @@
   font-weight: 500;
   margin-top: 4px;
   color: var(--ea-ink);
+}
+.pricingTableWrap {
+  margin-top: 32px;
+  border: 1px solid var(--ea-border-strong);
+  border-radius: var(--ea-radius-lg);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--ea-shadow-soft);
+}
+.pricingTableHeader {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 0;
+  background: var(--ea-surface-soft);
+  border-bottom: 1px solid var(--ea-border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ea-muted-soft);
+}
+.pricingTableHeader span { padding: 14px 16px; }
+.pricingRow {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--ea-border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ea-muted);
+}
+.pricingRow:last-child { border-bottom: 0; }
+.pricingRow > div { padding: 14px 16px; }
+.pricingRow strong { display: block; color: var(--ea-ink); font-size: 14px; margin-bottom: 4px; }
+.pricingRow .price { color: var(--ea-ink); font-weight: 600; font-size: 15px; }
+.pricingRow .cta { display: flex; align-items: center; }
+.resetGrid {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .resetGrid { grid-template-columns: 1fr 1fr; }
+}
+.resetCard {
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--ea-shadow-soft);
+}
+.resetCard h3 {
+  font-family: var(--ea-font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ea-ink);
+  margin-bottom: 12px;
+}
+@media (max-width: 860px) {
+  .pricingTableHeader { display: none; }
+  .pricingRow { grid-template-columns: 1fr; gap: 4px; padding: 16px; }
+  .pricingRow > div { padding: 4px 0; }
+  .pricingRow > div + div { border-top: 1px dashed var(--ea-border); padding-top: 10px; margin-top: 6px; }
 }

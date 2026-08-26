@@ -23,13 +23,8 @@ export default function Header() {
           <span className={styles.logo}>Elizabeth Andrews</span>
           <span className={styles.logoSub} aria-hidden="true">Gian Nihal</span>
         </a>
-        <nav className={styles.nav} aria-label="Primary navigation">
-          <a className={styles.navLink} href="#free-meditation" onClick={(e) => handleLinkClick(e, "#free-meditation")}>Free Meditation</a>
-          <a className={styles.navLink} href="#about" onClick={(e) => handleLinkClick(e, "#about")}>About</a>
-          <a className={styles.navLink} href="#aura-reset" onClick={(e) => handleLinkClick(e, "#aura-reset")}>Aura Reset</a>
-          <a className={styles.navLink} href="#events" onClick={(e) => handleLinkClick(e, "#events")}>Events</a>
-          <a className={styles.navLink} href="#faq" onClick={(e) => handleLinkClick(e, "#faq")}>FAQ</a>
-        </nav>
+        {/* Navigation removed for high-converting landing page focus — all primary actions direct to funnel */}
+
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <a className={`button button-primary ${styles.headerCta}`} href="#free-meditation" id="primaryCTA" onClick={(e) => handleLinkClick(e, "#free-meditation")}>Begin Free Meditation</a>
           <div className={styles.mobileNav}>

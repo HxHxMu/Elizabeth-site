@@ -30,6 +30,18 @@
   color: var(--ea-ink);
   max-width: 14ch;
 }
+.locationLine {
+  margin: -6px 0 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ea-muted-soft);
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  .locationLine { font-size: 12px; letter-spacing: 0.05em; }
+}
 .leadText {
   font-family: var(--ea-font-serif);
   font-size: clamp(18px, 1.8vw, 22px);

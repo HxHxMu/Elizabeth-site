@@ -4,56 +4,99 @@ import styles from "./AuraReset.module.css";
 
 export default function AuraReset() {
   return (
-    <section className={`section ${styles.auraSection}`} id="aura-reset">
-      <div className={`container ${styles.auraGrid}`}>
-        <div className={styles.copyStack}>
-          <p className="eyebrow">Private guidance</p>
-          <h2>The 40-Day Aura Reset</h2>
-          <p className="body-copy">Aura Reset is a private 40-day practice container for people who want more personal guidance, consistency, and support.</p>
-          <p className="body-copy">It has a clear beginning and ending because healthy boundaries create space for meaningful work.</p>
-          <p className="body-copy">Before anything begins, you’ll have a conversation with Elizabeth to make sure it feels like the right fit for both of you.</p>
-          <div className={styles.howPanel}>
-            <h3>How it works</h3>
-            <ol className={styles.howSteps}>
-              <li>Begin with the free 11-day meditation</li>
-              <li>Apply for Aura Reset</li>
-              <li>If it’s aligned, you’ll be invited to a conversation</li>
-              <li>Then begin your 40-day practice</li>
-            </ol>
+    <>
+      <section className={`section ${styles.compareSection}`} id="offerings" aria-labelledby="compare-heading">
+        <div className="container">
+          <p className="eyebrow">PRIVATE & GROUP GUIDANCE</p>
+          <h2 id="compare-heading">Compare Guidance Options & Offerings</h2>
+          <p className="small" style={{ color: "var(--ea-muted-soft)", marginTop: 8, maxWidth: "60ch" }}>
+            Explore tailored Kundalini Yoga, sound healing, and mentorship formats across Palm Beach County and virtual spaces.
+          </p>
+        </div>
+        <div className={`container ${styles.pricingTableWrap}`} style={{ marginTop: 24 }}>
+          <div className={styles.pricingTableHeader}>
+            <span></span>
+            <span>40-Day Aura Reset</span>
+            <span>Private Concierge</span>
+            <span>Group / Retreat</span>
           </div>
-          <div className={styles.facts}>
-            <div className={styles.fact}><span>Investment</span><strong>$1,500 USD</strong><em>Paid in full</em></div>
-            <div className={styles.fact}><span>Sessions</span><strong>Four private sessions</strong></div>
-            <div className={styles.fact}><span>Format</span><strong>Private guidance</strong></div>
+          <div className={styles.pricingRow}>
+            <div><strong>Investment</strong></div>
+            <div className={styles.price}>$1,500 USD<span style={{ display: "block", fontWeight: 400, fontSize: 12, color: "var(--ea-muted-soft)" }}>Paid in full</span></div>
+            <div>
+              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>
+                Inquire for Concierge
+              </Link>
+            </div>
+            <div>
+              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>
+                Inquire for Group
+              </Link>
+            </div>
           </div>
-          <p className={styles.note}>Applications are reviewed before payment. If the fit is mutual, Elizabeth will share the next step.</p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link className="button button-secondary" href="/apply-aura-reset" id="auraApplicationButton">Apply for Aura Reset</Link>
+          <div className={styles.pricingRow}>
+            <div><strong>Format</strong></div>
+            <div>4 private 60-min + intake</div>
+            <div>60–90 min private</div>
+            <div>1–3 hrs group</div>
+          </div>
+          <div className={styles.pricingRow}>
+            <div><strong>Where</strong></div>
+            <div>Private (Zoom + recording)</div>
+            <div>In-home Palm Beach County / Atha Yoga Shala / Virtual</div>
+            <div>Studio • Retreat • Corporate • Ceremonial</div>
+          </div>
+          <div className={styles.pricingRow}>
+            <div><strong>Timeline</strong></div>
+            <div>40 days, 60-day window</div>
+            <div>Flexible</div>
+            <div>Select dates</div>
+          </div>
+          <div className={styles.pricingRow}>
+            <div><strong>Direct Action</strong></div>
+            <div><Link className="button button-secondary" href="#aura-reset" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Apply for Aura Reset</Link></div>
+            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Inquire for Concierge</Link></div>
+            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Inquire for Group</Link></div>
           </div>
         </div>
-        <div className={styles.details}>
-          <div>
-            <h3 style={{ fontFamily: "var(--ea-font-serif)", fontSize: 18, marginBottom: 8 }}>What is included</h3>
-            <ul className={styles.cleanList}>
-              <li>30-minute intake and personal practice prescription</li>
-              <li>Four private 60-minute sessions to be completed within 60 days</li>
-              <li>Custom 10-15 minute kriya recording</li>
-              <li>40-day Telegram or Voxer container with up to 8 voice notes</li>
-              <li>15-minute graduation call</li>
-            </ul>
+      </section>
+
+      <section className={`section ${styles.auraSection}`} id="aura-reset" aria-labelledby="aura-reset-heading">
+        <div className="container">
+          <p className="eyebrow">PRIVATE GUIDANCE CONTAINER</p>
+          <h2 id="aura-reset-heading">The 40-Day Aura Reset</h2>
+          <p className="body-copy" style={{ marginTop: 12 }}>
+            A high-touch private practice container designed for individuals ready for sustained personal alignment and direct guidance.
+          </p>
+
+          <div className={styles.resetGrid}>
+            <div className={styles.resetCard}>
+              <h3>What is Included</h3>
+              <ul className={styles.cleanList}>
+                <li>30-minute personal practice intake call</li>
+                <li>Four private 60-minute sessions (completed within 60 days)</li>
+                <li>Custom 10–15 minute daily kriya audio recording</li>
+                <li>40-day Telegram / Voxer support channel (up to 8 voice notes)</li>
+                <li>15-minute graduation integration call</li>
+              </ul>
+            </div>
+            <div className={styles.resetCard}>
+              <h3>Container Boundaries</h3>
+              <ul className={styles.cleanList}>
+                <li>Application required before payment ($1,500 USD paid in full)</li>
+                <li>Sessions held within 60 calendar days (no extensions or refunds)</li>
+                <li>Private client capacity limited to two women per month</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <h3 className={styles.rulesHeading}>A note on boundaries</h3>
-            <p className="small" style={{ marginBottom: 8 }}>Healthy boundaries help the work stay clear, respectful, and sustainable.</p>
-            <ul className={styles.cleanList}>
-              <li>Application before payment</li>
-              <li>Paid in full — no payment plans</li>
-              <li>No refunds or extensions to honor the container</li>
-              <li>Sessions are held within 60 calendar days</li>
-            </ul>
+
+          <div style={{ marginTop: 28 }}>
+            <Link className="button button-primary" href="/apply-aura-reset" id="auraApplicationButton">
+              APPLY DIRECTLY FOR AURA RESET
+            </Link>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

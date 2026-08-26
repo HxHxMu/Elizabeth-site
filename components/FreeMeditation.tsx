@@ -46,15 +46,8 @@ export default function FreeMeditation({ onSuccess }: FreeMeditationProps) {
       <div className={`container ${styles.freeGrid}`}>
         <div className={styles.copyStack}>
           <p className="eyebrow">A gentle place to begin</p>
-          <h2>A Gentle Place to Begin</h2>
-          <p className="body-copy">If you’re new to meditation, or simply ready to return to a consistent practice, this free 11-day journey is a beautiful place to start.</p>
-          <p className="body-copy">Each morning you’ll receive:</p>
-          <ul className={styles.microList}>
-            <li>A guided meditation, approximately 10 minutes</li>
-            <li>A simple breath, mantra, or reflection</li>
-            <li>A personal note from Elizabeth to help you stay connected to your practice</li>
-          </ul>
-          <p className="body-copy" style={{ fontStyle: "italic", color: "var(--ea-ink)" }}>No pressure.<br />No perfection.<br />Just one breath, one day at a time.</p>
+          <h2>Receive the Free 11-Day Meditation Sequence</h2>
+          <p className="body-copy">Start a consistent daily habit with 10-minute guided morning practices delivered directly to your inbox.</p>
         </div>
         <form className={styles.formCard} onSubmit={handleSubmit} noValidate data-state={formState} aria-label="Free 11-day meditation signup">
           <h3>Receive the 11-day meditation</h3>

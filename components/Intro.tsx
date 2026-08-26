@@ -39,7 +39,7 @@ export default function Intro() {
             </video>
             <button className={styles.videoToggle} type="button" onClick={toggle} aria-label={`${isPlaying ? "Pause" : "Play"} invitation video`}>{isPlaying ? "Pause" : "Play"}</button>
           </div>
-          <img className={styles.portrait} src="/assets/elizabeth-teaching.jpeg" alt="Elizabeth teaching and holding space in a warm, natural setting" loading="lazy" decoding="async" />
+          <img className={styles.portrait} src="/assets/elizabeth-teaching.jpeg" alt="Elizabeth teaching Kundalini Yoga at Atha Yoga Shala Delray Beach" loading="lazy" decoding="async" />
         </div>
         <div className={styles.copyStack}>
           <p className="eyebrow">KUNDALINI YOGA & SOUND HEALING IN SOUTH FLORIDA</p>

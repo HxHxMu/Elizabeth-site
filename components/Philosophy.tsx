@@ -18,7 +18,7 @@ export default function Philosophy() {
           <p className="body-copy" style={{ fontStyle: "italic", color: "var(--ea-ink)" }}>Just a consistent rhythm that gently brings people back to themselves.</p>
         </div>
         <div className={styles.imageCard}>
-          <img src="/assets/elizabeth-garden.jpeg" alt="Elizabeth outdoors in natural light, grounded and approachable" loading="lazy" decoding="async" />
+          <img src="/assets/elizabeth-garden.jpeg" alt="Kundalini Yoga and sound healing session outdoors in Palm Beach County — Elizabeth Andrews" loading="lazy" decoding="async" />
           <p className={styles.caption}>Practices that honor the body, the breath, and the life you’re actually living.</p>
         </div>
       </div>
