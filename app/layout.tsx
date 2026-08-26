@@ -41,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${cormorant.variable}`} style={{
+    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
+      <body style={{
         fontFamily: "var(--ea-font)",
       }}>
         <a href="#top" className="skip-link">Skip to main content</a>
