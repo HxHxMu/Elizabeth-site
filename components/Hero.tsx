@@ -16,7 +16,7 @@ export default function Hero() {
     <section className={styles.heroSection}>
       <div className={`container ${styles.heroGrid}`}>
         <div className={styles.copyStack}>
-          <p className={styles.eyebrow}>Kundalini Yoga, Meditation, Breathwork & Sound</p>
+          <p className={styles.eyebrow}>Kundalini Yoga Instructor · Private Meditation Coaching · Sound Healing Sessions</p>
           <h1 className={styles.headline}>Come Home to Your Breath.</h1>
           <p className={styles.leadText}>There is a rhythm beneath the noise.</p>
           <p className={styles.subcopy}>

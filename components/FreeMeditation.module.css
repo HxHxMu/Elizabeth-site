@@ -3,11 +3,11 @@
   display: grid;
   gap: clamp(28px, 4vw, 40px);
   align-items: start;
-  background: var(--ea-surface);
-  border: 1px solid var(--ea-border);
+  background: #ffffff;
+  border: 1px solid var(--ea-border-strong);
   border-radius: var(--ea-radius-lg);
   padding: clamp(24px, 4vw, 40px);
-  box-shadow: var(--ea-shadow-card);
+  box-shadow: var(--ea-shadow-elevated);
 }
 @media (min-width: 900px) {
   .freeGrid { grid-template-columns: 1fr 0.95fr; }
@@ -45,8 +45,8 @@
   margin-top: 2px;
 }
 .formCard {
-  background: var(--ea-bg-warm);
-  border: 1px solid var(--ea-border);
+  background: #ffffff;
+  border: 1px solid var(--ea-border-strong);
   border-radius: var(--ea-radius-md);
   padding: clamp(20px, 3vw, 28px);
   display: grid;

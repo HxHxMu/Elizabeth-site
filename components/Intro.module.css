@@ -20,6 +20,9 @@
   box-shadow: var(--ea-shadow-card);
   background: var(--ea-surface-soft);
 }
+@media (max-width: 899px) {
+  .portrait { display: none; }
+}
 .videoCard {
   display: grid;
   gap: 12px;

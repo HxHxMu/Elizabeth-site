@@ -28,7 +28,7 @@ export default function AuraReset() {
           </div>
           <p className={styles.note}>Applications are reviewed before payment. If the fit is mutual, Elizabeth will share the next step.</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link className="button button-aura" href="/apply-aura-reset" id="auraApplicationButton">Apply for Aura Reset</Link>
+            <Link className="button button-secondary" href="/apply-aura-reset" id="auraApplicationButton">Apply for Aura Reset</Link>
           </div>
         </div>
         <div className={styles.details}>

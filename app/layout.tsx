@@ -17,7 +17,7 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: "Elizabeth Andrews | Kundalini Yoga, Meditation, Breathwork & Sound",
-  description: "Begin with Elizabeth Andrews’ free 11-day meditation and explore Kundalini Yoga, breathwork, sound, private practice, and selected group experiences.",
+  description: "Elizabeth Andrews — Kundalini Yoga Instructor offering private meditation coaching, breathwork & sound healing sessions. Begin with the free 11-day meditation and explore private practice containers.",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },

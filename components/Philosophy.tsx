@@ -7,8 +7,8 @@ export default function Philosophy() {
       <div className={`container ${styles.philosophyGrid}`}>
         <div className={styles.copyStack}>
           <p className="eyebrow">Philosophy</p>
-          <h2>Ancient Practices. Modern Lives.</h2>
-          <p className="body-copy">Through Kundalini Yoga, meditation, breathwork, mantra, movement, and sound, Elizabeth helps people rediscover the intelligence already living inside their bodies.</p>
+          <h2>Kundalini Yoga & Sound Healing for Modern Lives</h2>
+          <p className="body-copy">Through Kundalini Yoga, private meditation coaching, breathwork, mantra, movement, and sound healing sessions, Elizabeth helps people rediscover the intelligence already living inside their bodies.</p>
           <ul className={styles.list}>
             <li>There is no expectation to become more spiritual.</li>
             <li>No pressure to perform.</li>
