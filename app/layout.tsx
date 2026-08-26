@@ -50,6 +50,7 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{__html: `
           :root {
             --ea-font: var(--font-sans), sans-serif;
+            --ea-font-sans: var(--font-sans), sans-serif;
             --ea-font-serif: var(--font-serif), serif;
           }
         `}} />
