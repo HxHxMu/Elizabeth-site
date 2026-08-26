@@ -11,6 +11,7 @@ import FreeMeditation from "../components/FreeMeditation";
 import FitSection from "../components/FitSection";
 import AuraReset from "../components/AuraReset";
 import Events from "../components/Events";
+import Sounds from "../components/Sounds";
 import FAQ from "../components/FAQ";
 import FinalCTA from "../components/FinalCTA";
 import Footer from "../components/Footer";
@@ -64,6 +65,7 @@ export default function Home() {
         <div className="scroll-reveal-item"><Events /></div>
         <div className="scroll-reveal-item"><FAQ /></div>
         <FinalCTA />
+        <div className="scroll-reveal-item"><Sounds /></div>
       </main>
       <Footer />
       <StickyMobileCTA />

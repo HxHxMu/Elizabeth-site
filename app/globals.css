@@ -45,23 +45,46 @@
   --ea-section-y-mobile: 64px;
   --ea-section-y-desktop: 128px;
   --ea-grid-gap: clamp(24px, 3vw, 40px);
-  --ea-h1-size: clamp(40px, 5vw, 64px);
-  --ea-h2-size: clamp(28px, 3vw, 40px);
-  --ea-h3-size: clamp(20px, 2vw, 24px);
-  --ea-lead-size: clamp(17px, 1.6vw, 19px);
-  --ea-body-size: 17px;
-  --ea-small-size: 14px;
-  --ea-nav-size: clamp(12px, 0.97vw, 15px);
-  --ea-logo-size: clamp(18px, 1.46vw, 22px);
-  --ea-btn-size: clamp(12px, 0.9vw, 14px);
+  --ea-h1-size: clamp(42px, 5vw, 64px);
+  --ea-h2-size: clamp(30px, 3.2vw, 42px);
+  --ea-h3-size: clamp(22px, 2.2vw, 26px);
+  --ea-lead-size: clamp(19px, 1.8vw, 21px);
+  --ea-body-size: 18px;
+  --ea-small-size: 15px;
+  --ea-nav-size: clamp(13px, 0.97vw, 15px);
+  --ea-logo-size: clamp(19px, 1.46vw, 22px);
+  --ea-btn-size: clamp(13px, 0.9vw, 15px);
 }
 
 @media (max-width: 767px) {
   :root {
-    --ea-h1-size: clamp(32px, 8vw, 44px);
-    --ea-h2-size: clamp(26px, 6vw, 32px);
-    --ea-h3-size: clamp(19px, 4vw, 22px);
+    --ea-h1-size: clamp(38px, 10vw, 48px);
+    --ea-h2-size: clamp(30px, 8vw, 36px);
+    --ea-h3-size: clamp(22px, 6vw, 26px);
+    --ea-lead-size: clamp(18px, 4.8vw, 20px);
+    --ea-body-size: 19px;
+    --ea-small-size: 15px;
+    --ea-btn-size: clamp(14px, 3.6vw, 16px);
+    --ea-nav-size: clamp(14px, 3.5vw, 16px);
+    --ea-logo-size: clamp(18px, 5vw, 22px);
     --ea-section-y-mobile: 64px;
+  }
+  body {
+    line-height: 1.78;
+    -webkit-text-size-adjust: 100%;
+  }
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+  }
+  .body-copy,
+  .lead {
+    line-height: 1.78;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
   }
 }
 
