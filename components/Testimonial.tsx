@@ -9,18 +9,18 @@ export default function Testimonial() {
         <h2 id="testimonials-heading" className={styles.heading}>In their own words</h2>
         <div className={styles.grid}>
           <blockquote className={styles.card}>
-            <p className={styles.quote}>“The 40-day container gave me a daily rhythm I could actually keep. Elizabeth’s guidance felt personal, steady, and deeply respectful.”</p>
-            <cite className={styles.cite}>Private concierge client · Palm Beach County</cite>
+            <p className={styles.quote}>“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero sed cursus ante dapibus diam.”</p>
+            <cite className={styles.cite}>Lorem ipsum · Dolor sit amet</cite>
           </blockquote>
           <blockquote className={styles.card}>
-            <p className={styles.quote}>“At Atha Yoga Shala, the breathwork and sound helped me move through a difficult season. I left each class more grounded than I arrived.”</p>
-            <cite className={styles.cite}>Weekly student · Atha Yoga Shala, Delray Beach</cite>
+            <p className={styles.quote}>“Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris fusce nec tellus sed augue.”</p>
+            <cite className={styles.cite}>Lorem ipsum · Consectetur adipiscing</cite>
           </blockquote>
           <blockquote className={styles.card}>
-            <p className={styles.quote}>“Elizabeth hosted a concierge session at our home — calm, clear, and attuned to everyone in the room. We still use the kriya she recorded for us.”</p>
-            <cite className={styles.cite}>Group host · Boca Raton · shared with permission</cite>
+            <p className={styles.quote}>“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed dignissim lacinia nunc curabitur tortor pellentesque nibh.”</p>
+            <cite className={styles.cite}>Lorem ipsum · Amet consectetur</cite>
           </blockquote>
-          <p className={styles.placeholder}>Anonymized descriptors used to protect privacy. Replace with permissioned quotes and full attribution when available.</p>
+          <p className={styles.placeholder}>Lorem ipsum — placeholder testimonials to be replaced with permissioned quotes.</p>
         </div>
       </div>
     </section>
