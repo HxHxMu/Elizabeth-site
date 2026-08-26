@@ -59,6 +59,38 @@ export default function AuraReset() {
             <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Inquire for Group</Link></div>
           </div>
         </div>
+        <div className={`container ${styles.pricingCards}`} aria-hidden={false}>
+          <article className={styles.pricingCard}>
+            <h3>40-Day Aura Reset</h3>
+            <dl className={styles.cardList}>
+              <div className={styles.cardField}><dt>Investment</dt><dd className={styles.price}>$1,500 USD<span>Paid in full</span></dd></div>
+              <div className={styles.cardField}><dt>Format</dt><dd>4 private 60-min + intake</dd></div>
+              <div className={styles.cardField}><dt>Where</dt><dd>Private (Zoom + recording)</dd></div>
+              <div className={styles.cardField}><dt>Timeline</dt><dd>40 days, 60-day window</dd></div>
+            </dl>
+            <Link className="button button-secondary" href="#aura-reset">Apply for Aura Reset</Link>
+          </article>
+          <article className={styles.pricingCard}>
+            <h3>Private Concierge</h3>
+            <dl className={styles.cardList}>
+              <div className={styles.cardField}><dt>Investment</dt><dd>Custom — inquire</dd></div>
+              <div className={styles.cardField}><dt>Format</dt><dd>60–90 min private</dd></div>
+              <div className={styles.cardField}><dt>Where</dt><dd>In-home Palm Beach County / Atha Yoga Shala / Virtual</dd></div>
+              <div className={styles.cardField}><dt>Timeline</dt><dd>Flexible</dd></div>
+            </dl>
+            <Link className="button button-secondary" href="#event-inquiry">Inquire for Concierge</Link>
+          </article>
+          <article className={styles.pricingCard}>
+            <h3>Group / Retreat</h3>
+            <dl className={styles.cardList}>
+              <div className={styles.cardField}><dt>Investment</dt><dd>Custom — inquire</dd></div>
+              <div className={styles.cardField}><dt>Format</dt><dd>1–3 hrs group</dd></div>
+              <div className={styles.cardField}><dt>Where</dt><dd>Studio • Retreat • Corporate • Ceremonial</dd></div>
+              <div className={styles.cardField}><dt>Timeline</dt><dd>Select dates</dd></div>
+            </dl>
+            <Link className="button button-secondary" href="#event-inquiry">Inquire for Group</Link>
+          </article>
+        </div>
       </section>
 
       <section className={`section ${styles.auraSection}`} id="aura-reset" aria-labelledby="aura-reset-heading">
