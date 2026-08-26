@@ -38,11 +38,19 @@
   font-size: 14px;
   transition: transform 150ms ease, background 150ms ease;
 }
-.isOpen .faqTrigger span:last-child { transform: rotate(45deg); background: var(--ea-sage-soft); color: var(--ea-primary); }
+.isOpen .faqTrigger span:last-child { transform: rotate(45deg); background: var(--ea-primary-soft); color: var(--ea-primary); }
 .faqPanel {
   padding: 0 20px 18px;
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
   color: var(--ea-muted);
+  animation: faqReveal 450ms var(--ea-ease-luxury) both;
+}
+@keyframes faqReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqPanel { animation: none; }
 }

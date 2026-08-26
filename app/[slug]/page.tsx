@@ -19,6 +19,7 @@ export async function generateStaticParams() {
     { slug: "disclaimer" },
     { slug: "refund-cancellation" },
     { slug: "accessibility" },
+    { slug: "cookie-notice" },
   ];
 }
 
@@ -26,7 +27,7 @@ export default async function LegalPage({ params }: LegalPageProps) {
   const { slug } = params;
 
   // Validate slug against our legal files
-  const allowedSlugs = ["privacy-policy", "terms", "disclaimer", "refund-cancellation", "accessibility"];
+  const allowedSlugs = ["privacy-policy", "terms", "disclaimer", "refund-cancellation", "accessibility", "cookie-notice"];
   if (!allowedSlugs.includes(slug)) {
     notFound();
   }

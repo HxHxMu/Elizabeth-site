@@ -16,10 +16,10 @@
 }
 .copyStack { display: grid; gap: 16px; }
 .eyebrow {
-  color: var(--ea-muted-soft);
+  color: var(--ea-primary);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .headline {
@@ -86,23 +86,35 @@
 .authorityRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 8px;
+  gap: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--ea-border);
-  margin-top: 4px;
+  margin-top: 8px;
 }
 .authorityPill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-radius: var(--ea-radius-pill);
   background: var(--ea-surface);
   border: 1px solid var(--ea-border);
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--ea-muted);
 }
 .authorityPill strong {
   font-weight: 600;
   color: var(--ea-ink);
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .authorityRow { gap: 6px; }
+  .authorityPill { padding: 6px 10px; font-size: 11px; }
+}
+.capacityNote {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ea-muted-soft);
+  letter-spacing: 0.01em;
 }

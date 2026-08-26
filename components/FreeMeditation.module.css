@@ -38,7 +38,7 @@
   height: 22px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--ea-sage-soft);
+  background: var(--ea-primary-soft);
   color: var(--ea-primary);
   font-size: 12px;
   font-weight: 600;
@@ -61,9 +61,46 @@
   margin: 0;
 }
 .field { display: grid; gap: 6px; }
-.checkboxRow { display: flex; gap: 12px; align-items: flex-start; }
+.checkboxRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-radius: var(--ea-radius-sm);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background 150ms ease;
+}
+.checkboxRow:hover { background: rgba(138, 90, 34, 0.04); }
+.checkboxRow input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--ea-primary);
+  cursor: pointer;
+}
+.checkboxRow input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ea-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ea-focus);
+}
+.checkboxRow span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ea-muted);
+  flex: 1;
+  cursor: pointer;
+}
 .formMessage { min-height: 20px; font-size: 13px; line-height: 1.5; margin: 0; }
-.isError { color: #8a3d32; }
+.isError { color: var(--ea-danger); }
 .isSuccess { color: var(--ea-success); }
 .isLoading { color: var(--ea-muted); }
-.isInvalid { border-color: #8a3d32 !important; }
+.isInvalid { border-color: var(--ea-danger) !important; box-shadow: 0 0 0 3px rgba(138, 61, 50, 0.12) !important; }
+.checkboxInvalid {
+  background: color-mix(in srgb, var(--ea-danger), transparent 94%);
+  border: 1px solid color-mix(in srgb, var(--ea-danger), transparent 80%);
+}
+.checkboxInvalid span { color: var(--ea-danger); }
+.checkboxError { margin: -6px 0 0; font-size: 13px; color: var(--ea-danger); animation: ea-state-rise 300ms var(--ea-ease-out) both; }

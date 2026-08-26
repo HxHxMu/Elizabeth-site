@@ -20,10 +20,7 @@ export default function Hero() {
           <h1 className={styles.headline}>Come Home to Your Breath.</h1>
           <p className={styles.leadText}>There is a rhythm beneath the noise.</p>
           <p className={styles.subcopy}>
-            Beneath the schedules, the striving, the endless information, and the expectations of daily life, there is a quieter rhythm that has been with you from the very beginning.
-          </p>
-          <p className={styles.subcopy}>
-            Through breath, meditation, movement, and sound, this free 11-day journey offers a simple invitation: to pause, listen, and reconnect with yourself, one day at a time.
+            Beneath the schedules, the striving, and the expectations of daily life, there is a quieter rhythm that has been with you from the beginning. This free 11-day journey is a simple invitation to pause, listen, and reconnect — one breath at a time.
           </p>
           <p className={styles.subcopy}>No experience is necessary. Just come as you are.</p>
           <div className={styles.actionRow}>
@@ -34,6 +31,7 @@ export default function Hero() {
               Learn About Aura Reset
             </Link>
           </div>
+          <p className={styles.capacityNote}>Private client capacity is intentionally limited to two women per month.</p>
         </div>
         <div className={styles.portraitWrap}>
           <img className={styles.portraitCard} src="/assets/elizabeth-white.jpeg" alt="Elizabeth Andrews smiling, direct gaze, warm natural light" fetchPriority="high" />

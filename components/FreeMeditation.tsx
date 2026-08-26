@@ -66,10 +66,11 @@ export default function FreeMeditation({ onSuccess }: FreeMeditationProps) {
             <label htmlFor="email">Email</label>
             <input id="email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={isEmailInvalid ? styles.isInvalid : ""} autoComplete="email" required aria-invalid={isEmailInvalid} disabled={formState === "loading"} placeholder="you@email.com" />
           </div>
-          <div className={styles.checkboxRow}>
-            <input type="checkbox" id="freeConsentCheckbox" name="freeConsentCheckbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className={isConsentInvalid ? styles.isInvalid : ""} required disabled={formState === "loading"} />
-            <label htmlFor="freeConsentCheckbox">I agree to receive the free 11-day meditation sequence and occasional emails from Elizabeth Andrews. I understand I can unsubscribe at any time.</label>
-          </div>
+          <label className={`${styles.checkboxRow} ${isConsentInvalid ? styles.checkboxInvalid : ""}`}>
+            <input type="checkbox" id="freeConsentCheckbox" name="freeConsentCheckbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className={isConsentInvalid ? styles.isInvalid : ""} required disabled={formState === "loading"} aria-invalid={isConsentInvalid} />
+            <span>I agree to receive the free 11-day meditation sequence and occasional emails from Elizabeth Andrews. I understand I can unsubscribe at any time.</span>
+          </label>
+          {isConsentInvalid && <p className={styles.checkboxError} role="alert">Please agree to receive the meditation emails to continue.</p>}
           <p className={`${styles.formMessage} ${formState === "error" ? styles.isError : formState === "success" ? styles.isSuccess : formState === "loading" ? styles.isLoading : ""}`} role="status" aria-live="polite">
             {formState === "loading" && "Preparing your first meditation email…"}
             {formState === "success" && successMessage}

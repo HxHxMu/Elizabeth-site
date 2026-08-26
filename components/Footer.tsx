@@ -23,6 +23,7 @@ export default function Footer() {
             <NextLink href="/disclaimer">Disclaimer</NextLink>
             <NextLink href="/refund-cancellation">Refund & Cancellation</NextLink>
             <NextLink href="/accessibility">Accessibility</NextLink>
+            <NextLink href="/cookie-notice">Cookie Notice</NextLink>
           </div>
           <p className={styles.footerCopyright}>© {new Date().getFullYear()} Elizabeth Andrews. All rights reserved.</p>
         </div>

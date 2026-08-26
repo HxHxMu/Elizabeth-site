@@ -19,9 +19,9 @@ export default function Header() {
   return (
     <header className={styles.siteHeader}>
       <div className={`container ${styles.headerInner}`}>
-        <a className={styles.logoWrap} href="#top" onClick={(e) => handleLinkClick(e, "#top")} aria-label="Elizabeth Andrews home">
+        <a className={styles.logoWrap} href="#top" onClick={(e) => handleLinkClick(e, "#top")} aria-label="Elizabeth Andrews home — Gian Nihal">
           <span className={styles.logo}>Elizabeth Andrews</span>
-          <span className={styles.logoSub}>Gian Nihal</span>
+          <span className={styles.logoSub} aria-hidden="true">Gian Nihal</span>
         </a>
         <nav className={styles.nav} aria-label="Primary navigation">
           <a className={styles.navLink} href="#free-meditation" onClick={(e) => handleLinkClick(e, "#free-meditation")}>Free Meditation</a>
@@ -33,7 +33,7 @@ export default function Header() {
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <a className={`button button-primary ${styles.headerCta}`} href="#free-meditation" id="primaryCTA" onClick={(e) => handleLinkClick(e, "#free-meditation")}>Begin Free Meditation</a>
           <div className={styles.mobileNav}>
-            <a className="button button-primary" href="#free-meditation" style={{ minHeight: 40, padding: "10px 16px", fontSize: 13 }} onClick={(e) => handleLinkClick(e, "#free-meditation")}>Begin</a>
+            <a className="button button-primary" href="#free-meditation" style={{ minHeight: 44, padding: "10px 16px", fontSize: 13 }} onClick={(e) => handleLinkClick(e, "#free-meditation")}>Begin</a>
           </div>
         </div>
       </div>

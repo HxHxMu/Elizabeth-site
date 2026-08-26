@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(253, 249, 243, 0.92);
+  background: rgba(247, 240, 231, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ea-border);
@@ -20,19 +20,17 @@
   gap: 2px;
   line-height: 1;
 }
+/* Route A — Masthead: ELIZABETH ANDREWS uppercase, 0.1em tracking */
 .logo {
   font-family: var(--ea-font-serif);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-size: clamp(11px, 0.83vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ea-ink);
 }
 .logoSub {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ea-muted-soft);
+  display: none; /* Gian Nihal removed from masthead per brand spec — keep for screen readers via aria-label */
 }
 .nav {
   display: none;
@@ -43,13 +41,13 @@
   .nav { display: flex; }
 }
 .navLink {
-  font-size: 13px;
-  font-weight: 450;
-  letter-spacing: 0.02em;
+  font-size: var(--ea-nav-size);
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ea-muted);
-  transition: color 150ms ease;
+  transition: color 150ms var(--ea-ease-luxury);
 }
-.navLink:hover { color: var(--ea-ink); }
+.navLink:hover { color: var(--ea-primary); }
 .headerCta { display: none; }
 @media (min-width: 880px) {
   .headerCta { display: inline-flex; }
@@ -61,4 +59,10 @@
 }
 @media (min-width: 880px) {
   .mobileNav { display: none; }
+}
+/* Deduplicate: when sticky CTA is visible, hide header mobile Begin */
+:global(body.sticky-lock) .mobileNav {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
 }

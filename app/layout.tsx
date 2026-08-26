@@ -45,6 +45,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${cormorant.variable}`} style={{
         fontFamily: "var(--ea-font)",
       }}>
+        <a href="#top" className="skip-link">Skip to main content</a>
         {/* Style bridge for next/font variables */}
         <style dangerouslySetInnerHTML={{__html: `
           :root {
