@@ -65,14 +65,14 @@ export default function FeaturedPost() {
                 <div className={styles.mediaPlaceholder} aria-hidden="true">
                   <span className={styles.placeholderLabel}>Sensorium — Conscious Breath</span>
                   <span className={styles.placeholderSub}>Tap preview to watch reel</span>
+                  <span className={styles.playOverlay} aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="14" cy="14" r="14" fill="rgba(45,36,31,0.72)" />
+                      <path d="M11 9L19 14L11 19V9Z" fill="white" />
+                    </svg>
+                  </span>
                 </div>
               )}
-              <span className={styles.playOverlay} aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="14" cy="14" r="14" fill="rgba(45,36,31,0.72)" />
-                  <path d="M11 9L19 14L11 19V9Z" fill="white" />
-                </svg>
-              </span>
               <span className={styles.previewBadge}>Preview · On-page</span>
             </div>
           </a>

@@ -16,6 +16,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kundaliniaura.com"),
   title: "Kundalini Yoga Palm Beach County | Private Kundalini & Sound Healing — Elizabeth Andrews (Atha Yoga Shala, Delray Beach)",
   description: "Elizabeth Andrews — Level 2 Kundalini Yoga Instructor in Palm Beach County. Private concierge sessions, sound healing & meditation at Atha Yoga Shala Delray Beach and online. Begin with the free 11-day meditation.",
   icons: {
@@ -26,6 +27,16 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  alternates: { canonical: "https://kundaliniaura.com" },
+  openGraph: {
+    url: "https://kundaliniaura.com",
+    siteName: "Kundalini Aura — Elizabeth Andrews",
+    locale: "en_US",
+    type: "website",
+    title: "Kundalini Yoga Palm Beach County | Private Kundalini & Sound Healing — Elizabeth Andrews",
+    description: "Private concierge sessions, sound healing & meditation in Palm Beach County and online, and group classes at Atha Yoga Shala, Delray Beach.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 
@@ -55,9 +66,10 @@ export default function RootLayout({
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "HealthAndBeautyBusiness",
+    "@id": "https://kundaliniaura.com/#identity",
     name: "Elizabeth Andrews — Kundalini Yoga",
     description: "Level 2 Kundalini Yoga Instructor offering private concierge sessions, sound healing and meditation in Palm Beach County and online, and group classes at Atha Yoga Shala, Delray Beach.",
-    url: "https://example.com",
+    url: "https://kundaliniaura.com",
     areaServed: { "@type": "AdministrativeArea", name: "Palm Beach County, FL" },
     address: { "@type": "PostalAddress", addressLocality: "Delray Beach", addressRegion: "FL", addressCountry: "US", streetAddress: "Atha Yoga Shala, Delray Beach" },
     sameAs: ["https://www.instagram.com/kundalini_aura", "https://open.spotify.com/user/revolutionnumb09"],
