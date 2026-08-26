@@ -7,7 +7,7 @@ import Quote from "../components/Quote";
 import Intro from "../components/Intro";
 import Philosophy from "../components/Philosophy";
 import FreeMeditation from "../components/FreeMeditation";
-// Testimonial hidden per brand audit — placeholder quotes removed, component preserved for future real testimonials (see NOTE below)
+import Testimonial from "../components/Testimonial";
 import FitSection from "../components/FitSection";
 import AuraReset from "../components/AuraReset";
 import Events from "../components/Events";
@@ -60,7 +60,7 @@ export default function Home() {
         <div className="scroll-reveal-item"><Intro /></div>
         <div className="scroll-reveal-item"><Philosophy /></div>
         <div className="scroll-reveal-item"><FreeMeditation /></div>
-        {/* NOTE: Testimonial hidden — placeholder quotes removed to avoid invented social proof. Re-enable when real testimonials with permission are available: <Testimonial /> */}
+        <div className="scroll-reveal-item"><Testimonial /></div>
         <div className="scroll-reveal-item"><AuraReset /></div>
         <div className="scroll-reveal-item"><FitSection /></div>
         <div className="scroll-reveal-item"><Events /></div>

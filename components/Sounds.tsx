@@ -43,7 +43,7 @@ export default function Sounds() {
                   href={`https://open.spotify.com/playlist/${pl.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ minHeight: 38, padding: "8px 14px", fontSize: 12 }}
+                  style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}
                 >
                   Open in Spotify
                 </a>

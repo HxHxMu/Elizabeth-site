@@ -24,12 +24,12 @@ export default function AuraReset() {
             <div><strong>Investment</strong></div>
             <div className={styles.price}>$1,500 USD<span style={{ display: "block", fontWeight: 400, fontSize: 12, color: "var(--ea-muted-soft)" }}>Paid in full</span></div>
             <div>
-              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>
+              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                 Inquire for Concierge
               </Link>
             </div>
             <div>
-              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>
+              <Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                 Inquire for Group
               </Link>
             </div>
@@ -54,9 +54,9 @@ export default function AuraReset() {
           </div>
           <div className={styles.pricingRow}>
             <div><strong>Direct Action</strong></div>
-            <div><Link className="button button-secondary" href="#aura-reset" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Apply for Aura Reset</Link></div>
-            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Inquire for Concierge</Link></div>
-            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 40, padding: "10px 16px", fontSize: 12 }}>Inquire for Group</Link></div>
+            <div><Link className="button button-secondary" href="#aura-reset" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>Apply for Aura Reset</Link></div>
+            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>Inquire for Concierge</Link></div>
+            <div><Link className="button button-secondary" href="#event-inquiry" style={{ minHeight: 44, padding: "12px 16px", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>Inquire for Group</Link></div>
           </div>
         </div>
         <div className={`container ${styles.pricingCards}`} aria-hidden={false}>

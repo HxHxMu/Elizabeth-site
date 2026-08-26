@@ -51,13 +51,31 @@ export default function FeaturedPost() {
     <section className={`section ${styles.featuredSection}`} id="latest-post" aria-labelledby="featured-post-heading">
       <div className="container">
         <div className={styles.grid}>
-          <div className={styles.media} aria-hidden={post.imageSrc ? undefined : true}>
-            {post.imageSrc ? (
-              <img src={post.imageSrc} alt={post.imageAlt} loading="lazy" decoding="async" />
-            ) : (
-              <div className={styles.mediaPlaceholder} aria-hidden="true" />
-            )}
-          </div>
+          <a
+            href={post.permalink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.mediaLink}
+            aria-label="Preview Sensorium conscious breath reel — opens on Instagram"
+          >
+            <div className={styles.media} aria-hidden={post.imageSrc ? undefined : true}>
+              {post.imageSrc ? (
+                <img src={post.imageSrc} alt={post.imageAlt} loading="lazy" decoding="async" />
+              ) : (
+                <div className={styles.mediaPlaceholder} aria-hidden="true">
+                  <span className={styles.placeholderLabel}>Sensorium — Conscious Breath</span>
+                  <span className={styles.placeholderSub}>Tap preview to watch reel</span>
+                </div>
+              )}
+              <span className={styles.playOverlay} aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="14" cy="14" r="14" fill="rgba(45,36,31,0.72)" />
+                  <path d="M11 9L19 14L11 19V9Z" fill="white" />
+                </svg>
+              </span>
+              <span className={styles.previewBadge}>Preview · On-page</span>
+            </div>
+          </a>
 
           <div className={styles.copyStack}>
             <p className="eyebrow">From the Feed {isLive ? "· Live" : ""}</p>
