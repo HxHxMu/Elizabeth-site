@@ -8,10 +8,10 @@ const FALLBACK_POST = {
   profileUrl: "https://www.instagram.com/kundalini_aura/",
   handle: "@kundalini_aura",
   caption:
-    "A quiet moment of practice from Palm Beach County — breath, sound, and presence. Follow along for daily reflections on Kundalini Yoga and meditation from Elizabeth.",
-  dateLabel: "Latest on Instagram",
-  imageSrc: null as string | null,
-  imageAlt: "Kundalini Yoga and sound healing — latest reel from Elizabeth Andrews, Palm Beach County",
+    "A quiet moment of practice from Palm Beach County — breath, sound, and presence. Follow along for daily reflections on Kundalini Yoga and meditation from Elizabeth. Sensorium — Conscious Breath panel: Breathing keeps us alive. Conscious breathing teaches us how to live.",
+  dateLabel: "July 23, 2026",
+  imageSrc: "/assets/featured-post.jpg" as string | null,
+  imageAlt: "Elizabeth Andrews — Sensorium Conscious Breath panel, Kundalini Yoga Palm Beach County — Instagram reel preview",
 };
 
 type Post = typeof FALLBACK_POST & { dateLabel: string };
